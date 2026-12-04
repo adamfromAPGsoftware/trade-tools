@@ -1,6 +1,6 @@
 ---
 name: map-admin
-description: Maps how a trade business runs its office week today, from supplier bills arriving to being checked, approved, paid and filed; timesheets to payroll; invoices out and debtors chased; and the weekly numbers. Starts from their My Business folder from the AI Builders Hub welcome, then walks through last week: one supplier bill from arrival to paid, and one pay run (or one overdue invoice chased, if they have no staff). Works edges first, the two as test cases, the odd ones, the judgement calls and what has gone wrong. Draws a clickable map to check step by step, confirms a summary, and makes their admin map (a page, a picture to post in the Hub and a file). Then builds their first assistant from it (a bill checker or a debtor chase list) and helps them add it to Claude. Never records anyone's pay, tax file number, super or bank details. Sends nothing. Use for /map-admin, "map my admin", "map my office week", "finance and admin setup", or Module 7 of the AI Builders Hub.
+description: Maps how a trade business runs its office week today, from supplier bills arriving to being checked, approved, paid and filed; timesheets to payroll; invoices out and debtors chased; and the weekly numbers. Starts from their My Business folder from the Blue Collar AI welcome, then walks through last week: one supplier bill from arrival to paid, and one pay run (or one overdue invoice chased, if they have no staff). Works edges first, the two as test cases, the odd ones, the judgement calls and what has gone wrong. Draws a clickable map to check step by step, confirms a summary, and makes their admin map (a page, a picture to post in the Hub and a file). Then builds their first assistant from it (a bill checker or a debtor chase list) and helps them add it to Claude. Never records anyone's pay, tax file number, super or bank details. Sends nothing. Use for /map-admin, "map my admin", "map my office week", "finance and admin setup", or its Blue Collar AI module.
 metadata:
   version: 0.1.0
 ---
@@ -342,7 +342,7 @@ header, re-make the file and offer it again.
 ```markdown
 **Done. Your admin map is ready.**
 
-**1. Keep it.** Download these three into your **AI Builders Hub → My Business** folder, in a new folder called **Admin**:
+**1. Keep it.** Download these three into your **Blue Collar AI → My Business** folder, in a new folder called **Admin**:
 - **admin-map.html**: your map. Open it and tap any step for the detail.
 - **admin-map.png**: the picture of it.
 - **admin-map.md**: everything we worked out. Your next module reads this.

@@ -14,9 +14,9 @@ One **self-contained HTML page**, shown as an artifact. No outside scripts, font
 - **Forks:** if a step splits ("site visit or plans?"), show the decision as a diamond-badge card
   with both branches labelled in one line ("Homes → visit · Builders → plans"). Keep it to one or
   two forks; this is the big picture.
-- **Yellow !** on the bottleneck steps, with the hours a week and the why in yellow under the step.
-- **Hub look:** ink `#17181A`, cards `#1F2023`, hi-vis yellow `#FFC20E`, white text, body `#C8C8C9`, Barlow (headlines Barlow Condensed).
-  Dark in both themes (the Hub is dark). Never red.
+- **Blue !** on the bottleneck steps, with the hours a week and the why in sky blue under the step.
+- **Blue Collar AI look:** navy `#0A1424`, panels `#13213A`, Collar Blue `#1A5CF0`, sky `#7DB4FF`, white text, body `#C4CEDE`, Space Grotesk (headlines Barlow Condensed). No yellow, no lime.
+  Dark in both themes (the Blue Collar AI brand is dark). Never red.
 - **Clock note** on slow waits ("waits for the office day").
 - **Legend** at the bottom, and a "Still done by hand" row of chips.
 - Light and dark colour sets; the page sets its own background. No customer or staff names.
@@ -36,7 +36,7 @@ One **self-contained HTML page**, shown as an artifact. No outside scripts, font
 4. Redraw after every change (update the same artifact) and say what changed in one line.
 5. Last: "Is this how [Business] runs? (1 Yes · 2 Not yet)". These checks don't count toward the 20.
 6. No artifact possible: show the steps as a table (# · step · who · using what · !) and the
-   Mermaid source (`flowchart TD`, steps `S1`…, `classDef pain stroke:#FFC20E,stroke-width:3px`).
+   Mermaid source (`flowchart TD`, steps `S1`…, `classDef pain stroke:#1A5CF0,stroke-width:3px`).
 
 The confirmed steps go in the profile's "How the business runs", on the card and in the pack.
 
@@ -52,9 +52,9 @@ Copy the shape; change the steps.
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coolabah Air map</title>
 <style>
-  :root { --bg:#17181a; --dot:#26282c; --card:#1f2023; --line:#36383c; --ink:#ffffff; --body:#c8c8c9;
-          --accent:#ffc20e; --soft:rgba(255,194,14,.08); --red:#ffc20e; --bang-ink:#17181a; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.45 Barlow, system-ui, sans-serif;
+  :root { --bg:#0a1424; --dot:#16233b; --card:#13213a; --line:#2d4268; --ink:#ffffff; --body:#c4cede;
+          --accent:#1a5cf0; --soft:rgba(26,92,240,.12); --red:#7db4ff; --bang-ink:#ffffff; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.45 'Space Grotesk', system-ui, sans-serif;
          background-image:radial-gradient(circle, var(--dot) 1.5px, transparent 1.5px); background-size:32px 32px; }
   main { max-width:560px; margin:0 auto; padding:24px 16px 48px; }
   h1 { font-size:24px; margin:0 0 4px; } .sub { color:var(--body); margin:0 0 20px; }
@@ -67,7 +67,7 @@ Copy the shape; change the steps.
        background:var(--ink); color:var(--bg); font-weight:700; font-size:14px; margin-right:8px; }
   .who { color:var(--body); font-size:14px; margin-top:4px; }
   .bang { position:absolute; right:12px; top:12px; width:26px; height:26px; border-radius:50%;
-          background:var(--red); color:var(--bang-ink); font-weight:800; display:grid; place-items:center; }
+          background:var(--accent); color:var(--bang-ink); font-weight:800; display:grid; place-items:center; }
   .why { color:var(--red); font-size:14px; margin-top:6px; font-weight:600; }
   .chips span { display:inline-block; border:1.5px solid var(--accent); background:var(--soft);
                 border-radius:99px; padding:4px 12px; margin:0 6px 8px 0; font-size:14px; }
@@ -77,7 +77,7 @@ Copy the shape; change the steps.
 <body>
 <main>
   <h1>How Coolabah Air runs</h1>
-  <p class="sub" style="color:var(--accent);font-weight:700;letter-spacing:.12em;font-size:13px;margin:0 0 6px">AI BUILDERS HUB</p>
+  <p class="sub" style="color:var(--accent);font-weight:700;letter-spacing:.12em;font-size:13px;margin:0 0 6px">BLUE COLLAR AI</p>
   <p class="sub">Check each step. Tell me what's wrong or missing.</p>
   <ol>
     <li class="pain"><span class="n">1</span><b>Enquiry comes in</b><span class="bang">!</span>
@@ -97,7 +97,7 @@ Copy the shape; change the steps.
   <p><b>Still done by hand</b></p>
   <div class="chips"><span>Quote write-ups</span><span>Re-keying into ServiceM8</span><span>Compliance certs</span>
     <span>Refrigerant log</span><span>Service reminders</span><span>Invoice chasing</span></div>
-  <p class="legend">Yellow ! = where it slows down or goes wrong · h/wk = hands-on hours a week</p>
+  <p class="legend">Blue ! = where it slows down or goes wrong · h/wk = hands-on hours a week</p>
 </main>
 </body>
 </html>

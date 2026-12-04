@@ -21,7 +21,7 @@ Respect the Q16 choices (hidden business name means no business name here either
 **Everything gathered goes in it.** A folder named exactly `My Business`, zipped as
 `<slug>-my-business.zip` (slug: lowercase, hyphens, 64 characters at most) with code execution. Zip
 the folder itself, so the zip holds `My Business/README.md`, not loose files, and unzipping it in
-Documents → AI Builders Hub gives `AI Builders Hub/My Business/`. Check the listing before offering
+Documents → Blue Collar AI gives `Blue Collar AI/My Business/`. Check the listing before offering
 it.
 
 ```
@@ -39,14 +39,14 @@ My Business/
     intro-post.txt             the four lines
 ```
 
-- **`profile.md`** is the shared business profile the Hub's other tools and the trade intakes read,
+- **`profile.md`** is the shared business profile the community's other tools and the trade intakes read,
   so the member never answers "what do you do?" twice. Copy the "Business" and "How the business
   runs" sections of `hub-profile.md` into it with the heading `# <Business>: business profile`.
 - **`answers.md`** is the raw record: one table per part (`| Q | Asked | Their answer | Status |`,
   status confirmed, from website, assumed or UNCONFIRMED), then the parking list. Nothing gathered
   is left out of the folder except what rule 3 to 5 of the skill keep out everywhere.
-- **Where it lives.** The skill tells them to make **Documents → AI Builders Hub** and unzip there.
-  Later lessons point Cowork at the AI Builders Hub folder and read `My Business/`.
+- **Where it lives.** The skill tells them to make **Documents → Blue Collar AI** and unzip there.
+  Later lessons point Cowork at the Blue Collar AI folder and read `My Business/`.
 - **`instructions-for-claude.md`** is under 150 words: who they are, the business, the tools they
   use, how they like answers (short, tables, Australian English, inc or ex GST on every price), and
   what Claude must always ask them first (Q13). Ends with: "Paste this into Claude → Settings →
@@ -60,7 +60,7 @@ My Business/
 
 | File | What it's for |
 |---|---|
-| welcome-card/ | Your card picture and intro post words, to comment on the Hub's pinned Stage 1 thread |
+| welcome-card/ | Your card picture and intro post words, to comment on the community's pinned Stage 1 thread |
 | how-we-run.html | Your business, drawn out. Open it in a browser |
 | bottlenecks.md | Where your hours go, and what to fix first |
 | instructions-for-claude.md | Paste into Claude's settings so it knows you |
@@ -68,7 +68,7 @@ My Business/
 | answers.md | Every question and your answer |
 | hub-profile.md | Everything in one file |
 
-**Keep this folder in Documents → AI Builders Hub → My Business.** Later lessons use it.
+**Keep this folder in Documents → Blue Collar AI → My Business.** Later lessons use it.
 
 **Your next step:** <the one row from "Your next step" below>
 ```
@@ -107,7 +107,7 @@ consent_to_send: not asked    # yes | no | not asked
 sent_via: not sent            # submit_intake | owner (posted card only) | not sent
 ---
 
-# Sam, Coolabah Air: Hub profile
+# Sam, Coolabah Air: business profile
 
 ## Who
 Tradie automating my own business; maybe builds for other air con businesses later.
@@ -143,7 +143,7 @@ flowchart TD
   S1["1 Enquiry comes in"] --> S2["2 Site visit and quote"] --> S3["3 Yes and deposit"]
   S3 --> S4["4 Order the unit"] --> S5["5 Book the install"] --> S6["6 Install and commission"]
   S6 --> S7["7 Invoice and chase"] --> S8["8 Yearly service reminder"]
-  classDef pain stroke:#FFC20E,stroke-width:3px
+  classDef pain stroke:#1A5CF0,stroke-width:3px
   class S1,S2,S6,S7,S8 pain
 ```
 
@@ -180,8 +180,8 @@ plugin they already installed.
 | Measuring up from drawings | Type **/map-takeoffs**: builds your takeoff assistant |
 | Ordering materials | Type **/map-purchasing**: builds your ordering assistant |
 | Enquiries, missed calls, follow-up | Type **/map-sales**: builds your enquiry assistant |
-| Paperwork, certs, reminders, invoices | Post your card and ask in the Hub's Community tab who has built this; tag Adam |
-| Building AI tools for clients | Open the Hub's Classroom and start the next unlocked course |
+| Paperwork, certs, reminders, invoices | Post your card and ask in the Community tab who has built this; tag Adam |
+| Building AI tools for clients | Open the Classroom and start the next unlocked course |
 | On the Free plan | Move to Claude Pro first: the add-ons need it |
 
 ## 5. Close of the pack

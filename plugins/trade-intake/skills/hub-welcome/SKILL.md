@@ -1,13 +1,13 @@
 ---
 name: hub-welcome
-description: Welcomes a new AI Builders Hub member with a short, visual question-and-answer about who they are, what they do, what they want from the Hub, how their business runs from enquiry to paid, and where it slows down or is still done by hand. Every question is shown as a table with numbered options, so it can be answered on a phone with a number or a few spoken words. Draws their process for them to check, then makes a big welcome card picture (PNG) to attach to their Hub intro post, a ready-to-paste intro post, and a My Business folder zip (everything gathered: profile, answers, process map, bottleneck list, instructions for Claude, the card and their next step) and tells them to keep it in Documents → AI Builders Hub for later lessons. Use whenever someone types /hub-welcome, says "welcome me", "Hub intro", "set me up for the Hub", "make my intro post", or has just installed the plugin from the AI Builders Hub and asks what to do first.
+description: Welcomes a new Blue Collar AI member with a short, visual question-and-answer about who they are, what they do, what they want from Blue Collar AI, how their business runs from enquiry to paid, and where it slows down or is still done by hand. Every question is shown as a table with numbered options, so it can be answered on a phone with a number or a few spoken words. Draws their process for them to check, then makes a big welcome card picture (PNG) to attach to their intro post, a ready-to-paste intro post, and a My Business folder zip (everything gathered: profile, answers, process map, bottleneck list, instructions for Claude, the card and their next step) and tells them to keep it in Documents → Blue Collar AI for later lessons. Use whenever someone types /hub-welcome, says "welcome me", "Hub intro", "Blue Collar AI intro", "set me up for the community", "make my intro post", or has just installed the plugin from Blue Collar AI and asks what to do first.
 metadata:
   version: 0.1.0
 ---
 
-# Hub welcome · who you are and how your business runs
+# Welcome · who you are and how your business runs
 
-The person has just joined the **AI Builders Hub**, Adam Goodyer's community for people using AI in
+The person has just joined **Blue Collar AI**, Adam Goodyer's community for people using AI in
 construction and the trades. They could be anywhere in it:
 
 | Who they might be | What they usually want |
@@ -22,9 +22,9 @@ Your job is to find out which, learn how their work runs at a high level, find t
 the jobs still done by hand, and hand back three things: a **welcome card picture** for their intro
 post, the **intro post text**, and a **starter pack** zip. About 15 to 20 minutes.
 
-**Where this sits.** This is the end of the Hub's **intro module**. They have just watched Adam
+**Where this sits.** This is the end of the community's **intro module**. They have just watched Adam
 install Claude, pick a plan and add the trade-tools marketplace, and this is the first thing they
-run. **Posting their welcome card in the Hub is the module's sign-off**, so the card is the goal of
+run. **Posting their welcome card in the community is the module's sign-off**, so the card is the goal of
 the whole conversation: keep it quick, friendly and easy, and make sure they leave with it posted.
 What they tell you also tells Adam who they are and where to point them, and helps them see their
 own process for the first time.
@@ -33,7 +33,7 @@ own process for the first time.
 
 1. Open and read their website (Part 0)
 2. **Part 1 of 5 · you**
-3. **Part 2 of 5 · what you want from the Hub**
+3. **Part 2 of 5 · what you want from Blue Collar AI**
 4. **Part 3 of 5 · how your business runs** (the high-level steps, enquiry to paid)
 5. **Part 4 of 5 · where it slows down** (bottlenecks and jobs done by hand)
 6. **Part 5 of 5 · what you bring**
@@ -41,7 +41,7 @@ own process for the first time.
 8. The summary, checked one table row at a time
 9. The welcome card (`references/welcome-card.md`, `scripts/welcome_card.py`), checked and redrawn
 10. The intro post text and the starter pack zip (`references/starter-pack.md`)
-11. Their next step in the Hub, and sending it to Adam only with a clear yes
+11. Their next step in the community, and sending it to Adam only with a clear yes
 
 Any "don't know" goes on the **parking list**. Never stall.
 
@@ -49,7 +49,7 @@ Any "don't know" goes on the **parking list**. Never stall.
 
 They will not read blocks of text. **Every question is a table.** Every message is:
 
-1. A progress line: `Part 2 of 5 · what you want from the Hub ▰▰▱▱▱`
+1. A progress line: `Part 2 of 5 · what you want from Blue Collar AI ▰▰▱▱▱`
 2. At most **two short lines** of lead-in (often none).
 3. **One table** holding the question and its options.
 4. One line in italics with an example answer from the made-up business, _Coolabah Air_.
@@ -118,7 +118,7 @@ Rules for tables:
    check and the card check don't count.
 2. **Never invent** a number, a step, a tool, a goal or a claim about their results. Unknown is left
    off the card and written `not given` in the profile.
-3. **The card is public.** It will be posted in the Hub where every member can see it. Before
+3. **The card is public.** It will be posted in the community where every member can see it. Before
    drawing it, ask what name to show (first name is the default) and whether to show the business
    name (yes is the default). **Never put on the card:** phone, email, street address, prices,
    rates, margins, revenue, customer or staff names, or anything they marked private.
@@ -135,13 +135,13 @@ Rules for tables:
 ## 0. Open (send this first, before any tool)
 
 ```markdown
-**Welcome to the AI Builders Hub 👋** You've got Claude set up, nice work. This is the last step of the intro.
+**Welcome to Blue Collar AI 👋** You've got Claude set up, nice work. This is the last step of the intro.
 
 | | What happens | Time |
 |:-:|---|---|
 | 1 | A few quick questions about you and your business | 10 min |
 | 2 | I draw how your business runs, you check it | 3 min |
-| 3 | You get your **welcome card**. Posting it in the Hub finishes the intro | 2 min |
+| 3 | You get your **welcome card**. Posting it in the community finishes the intro | 2 min |
 
 Every question is a short table. Reply with a number, or just talk (microphone button). Rough answers are fine, and you can stop any time.
 
@@ -184,7 +184,7 @@ sets the **track** for Part 3:
 (most people) · 2 Quoting and admin · 3 Running the team · 4 Building or selling AI tools · ✍️.
 Pick up to two. Default: 1.
 
-### Part 2 of 5 · what you want from the Hub ▰▰▱▱▱
+### Part 2 of 5 · what you want from Blue Collar AI ▰▰▱▱▱
 
 **Q5. Why did you join? Pick any.**
 
@@ -200,7 +200,7 @@ Pick up to two. Default: 1.
 ↳ If they picked 4: "Who would you build for? (1 My own trade · 2 Any trade · 3 Builders and
 developers · 4 Not sure yet)".
 
-**Q6. In 90 days, what would make the Hub worth it?** Table with three empty rows, "Goal 1 · Goal
+**Q6. In 90 days, what would make Blue Collar AI worth it?** Table with three empty rows, "Goal 1 · Goal
 2 · Goal 3", and the Coolabah example in a second column ("Quotes out same day, not at 10pm").
 These become the three goals on the card. Push gently for something they'd notice: "What would be
 different on a Tuesday?"
@@ -297,13 +297,13 @@ _(e.g. "Ducted vs split for old fibro houses, and running a small service team."
 ## 2. Stopping early
 
 If they need to go: "No worries. I'll make what I can and mark it unfinished. Next time, drop the
-starter pack back in and say 'finish my Hub welcome'." Make the profile with `status: incomplete`
+starter pack back in and say 'finish my welcome'." Make the profile with `status: incomplete`
 and the unasked questions under **Still to ask**. Make the card only if Parts 1, 3 and Q16 are done.
 
 ## 3. See it and confirm it: the drawing
 
 Follow `references/process-map.md`. Short version: draw their steps as a self-contained HTML page
-(one card per step, who and tool on each, yellow ! on the bottleneck steps with hours, clock on slow
+(one card per step, who and tool on each, blue ! on the bottleneck steps with hours, clock on slow
 waits), publish it as an artifact and say "Here's how your business runs, drawn out. On your phone
 it's in the Artifacts tab." Confirm it **two or three steps at a time** with a table:
 
@@ -350,17 +350,17 @@ lessons, so let's put it somewhere you'll remember."
 
 | # | Keep your business folder (do this on your computer) |
 |:-:|---|
-| 1 | Open **Documents** and make a new folder called **AI Builders Hub** |
+| 1 | Open **Documents** and make a new folder called **Blue Collar AI** |
 | 2 | Download the zip into it (on a phone: do this when you're next at the computer) |
-| 3 | Double-click the zip to unzip it. You now have **AI Builders Hub → My Business** |
-| 4 | That's your business folder. Later lessons point Claude at **AI Builders Hub**, so don't move or rename it |
+| 3 | Double-click the zip to unzip it. You now have **Blue Collar AI → My Business** |
+| 4 | That's your business folder. Later lessons point Claude at **Blue Collar AI**, so don't move or rename it |
 
 Ask them to say "saved" or "later". Then one table on how to post the card:
 
-| # | Post your intro in the Hub (this finishes the intro module) |
+| # | Post your intro in the community (this finishes the intro module) |
 |:-:|---|
 | 1 | Download your welcome card (tap it, then Download or Save) |
-| 2 | Open the AI Builders Hub → **Community** → the pinned **Stage 1: post your welcome card here** post, second from the top (skool.com/ai-builders-hub/stage-1-post-your-welcome-card-here) |
+| 2 | Open Blue Collar AI → **Community** → the pinned **Stage 1: post your welcome card here** post, second from the top (skool.com/blue-collar-ai/stage-1-post-your-welcome-card-here) |
 | 3 | **Comment** on it: paste your intro text, attach the card picture, post the comment |
 | 4 | Reply g'day to two other new members' comments on the same post |
 | 5 | Mark the intro lesson complete in the Classroom |
@@ -372,7 +372,7 @@ intro isn't finished until the card is posted, and that the card and intro text 
 
 ## 7. Next step, and sending to Adam
 
-**Next step.** The next module in the Hub covers the tools themselves. Match their #1 bottleneck to
+**Next step.** The next module in the community covers the tools themselves. Match their #1 bottleneck to
 one table row from `references/starter-pack.md` ("Your next step") and show only that row plus one
 backup, as "When you get to the tools, start with this": e.g. quoting → `/map-quoting`, takeoffs →
 `/map-takeoffs`, ordering → `/map-purchasing`, enquiries and follow-up → `/map-sales`, building for
@@ -383,7 +383,7 @@ If it is, show:
 
 | What gets sent to Adam | |
 |---|---|
-| ✅ Your Hub profile (the file you just approved) | |
+| ✅ Your profile (the file you just approved) | |
 | ❌ Anything else from this chat, your website text, files you showed me | |
 
 "Send it to Adam so he knows where to point you? (1 Yes, send it · 2 No thanks)". Only a clear yes

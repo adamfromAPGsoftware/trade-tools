@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Draw the picture of a Hub process map (PNG) for posting on the module's map thread.
+"""Draw the picture of a Blue Collar AI process map (PNG) for posting on the module's map thread.
 
     python3 map_card.py map.json quoting-map.png
 
 The same map JSON as fill_map.py. A Skool comment shows a picture, not a page, so this draws the
-first layer only: the three before numbers, the steps in order (time sinks in yellow, decisions as
+first layer only: the three before numbers, the steps in order (time sinks in blue, decisions as
 forks) and what's being built first. The detail stays in the HTML map.
 
-Needs only Pillow. Fonts: Barlow and Barlow Condensed (SIL Open Font Licence) in ../assets/fonts.
-Look: the AI Trade Office design system, hi-vis yellow on ink (#FFC20E on #17181A), condensed ALL CAPS
-headlines, a hazard band along the top, never red.
+Needs only Pillow. Fonts: Barlow Condensed and Space Grotesk (SIL Open Font Licence) in ../assets/fonts,
+and the Blue Collar AI mark in ../assets.
+Look: the Blue Collar AI brand (changed 5 Dec 2026 from the yellow AI Trade Office look): navy #0A1424,
+panels #13213A, Collar Blue #1A5CF0, sky #7DB4FF for labels and numbers, condensed ALL CAPS headlines,
+a blue-and-navy hazard band along the top. No yellow, no lime, never red.
 """
 import json
 import sys
@@ -21,16 +23,17 @@ W = 1200
 PAD = 64
 INNER = W - 2 * PAD
 
-BG = (23, 24, 26)          # ink #17181A
-SURFACE = (31, 32, 35)
-SURFACE_2 = (38, 40, 44)   # #26282C
-BORDER = (54, 56, 60)
-YELLOW = (255, 194, 14)    # hi-vis #FFC20E
-YELLOW_SOFT = (255, 194, 14, 22)
+BG = (10, 20, 36)          # navy #0A1424
+SURFACE = (19, 33, 58)     # panel #13213A
+SURFACE_2 = (26, 44, 76)
+BORDER = (45, 66, 104)
+BLUE = (26, 92, 240)       # Collar Blue #1A5CF0: outlines, fills, the stripe
+BLUE_SOFT = (26, 92, 240, 34)
+SKY = (125, 180, 255)      # #7DB4FF: labels, numbers and times on navy
 WHITE = (255, 255, 255)
-BODY = (200, 200, 201)
-FAINT = (130, 132, 137)
-INK = (23, 24, 26)
+BODY = (196, 206, 222)
+FAINT = (147, 163, 189)    # steel #93A3BD
+INK = (10, 20, 36)
 
 HERE = Path(__file__).resolve().parent
 FALLBACK = ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]
@@ -41,14 +44,12 @@ FONT_DIR = [HERE.parent / "assets" / "fonts", Path("assets/fonts"), Path(".")]
 
 
 def _face(weight, size):
-    """Barlow Condensed for headlines and big numbers, Barlow for everything else."""
+    """Barlow Condensed for headlines and big numbers, Space Grotesk for everything else."""
     if weight >= 900:
         return "BarlowCondensed-ExtraBold.ttf"
     if weight >= 700 and size >= 30:
         return "BarlowCondensed-Bold.ttf"
-    if weight >= 700:
-        return "Barlow-Bold.ttf"
-    return "Barlow-Medium.ttf" if weight >= 500 else "Barlow-Regular.ttf"
+    return "SpaceGrotesk-VF.ttf"
 
 
 def font(weight, size):
@@ -58,8 +59,14 @@ def font(weight, size):
     name = _face(weight, size)
     for d in FONT_DIR:
         if (d / name).exists():
-            _cache[key] = ImageFont.truetype(str(d / name), size)
-            return _cache[key]
+            f = ImageFont.truetype(str(d / name), size)
+            if name.startswith("SpaceGrotesk"):
+                try:
+                    f.set_variation_by_axes([min(max(weight, 300), 700)])
+                except Exception:
+                    pass
+            _cache[key] = f
+            return f
     for p in FALLBACK.get(weight, FALLBACK[400]) if isinstance(FALLBACK, dict) else FALLBACK:
         if Path(p).exists():
             _cache[key] = ImageFont.truetype(p, size)
@@ -68,21 +75,19 @@ def font(weight, size):
     return _cache[key]
 
 
-def hub_mark(d, x, y, s, nut, hole, text_f):
-    """The AI Builders Hub mark: a yellow hex nut with AI in the hole, s px wide."""
-    import math
-    cx, cy, r = x + s / 2, y + s / 2, s / 2 * 0.94
-    d.polygon([(cx + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a))) for a in range(0, 360, 60)], fill=nut)
-    h = r * 0.56
-    d.ellipse((cx - h, cy - h, cx + h, cy + h), fill=hole)
-    tw = d.textlength("AI", font=text_f)
-    a, _ = text_f.getmetrics()
-    bb = d.textbbox((0, 0), "AI", font=text_f)
-    d.text((cx - tw / 2, cy - (bb[1] + bb[3]) / 2), "AI", font=text_f, fill=nut)
+def brand_mark(base, x, y, s):
+    """The Blue Collar AI mark, s px square. Falls back to a blue rounded square if the PNG is missing."""
+    for d in [HERE.parent / "assets", Path("assets"), Path(".")]:
+        p = d / "blue-collar-ai-mark.png"
+        if p.exists():
+            m = Image.open(p).convert("RGBA").resize((s, s), Image.LANCZOS)
+            base.alpha_composite(m, (int(x), int(y)))
+            return
+    ImageDraw.Draw(base).rounded_rectangle((x, y, x + s, y + s), radius=s // 5, fill=BLUE)
 
 
 def hazard(img, y, h, w, pitch, a, b):
-    """A band of diagonal hi-vis stripes across the full width."""
+    """A band of diagonal blue-and-navy stripes across the full width."""
     d = ImageDraw.Draw(img)
     d.rectangle((0, y, w, y + h), fill=a)
     x = -h
@@ -104,7 +109,7 @@ class Card:
     def __init__(self, height):
         self.h = height
         self.base = Image.new("RGBA", (W, height), BG + (255,))
-        hazard(self.base, 0, 14, W, 40, YELLOW + (255,), INK + (255,))
+        hazard(self.base, 0, 14, W, 40, BLUE + (255,), INK + (255,))
         self.d = ImageDraw.Draw(self.base)
 
     def tw(self, s, f, track=0):
@@ -167,8 +172,8 @@ class Card:
             self.d.arc((cx - r, cy - r, cx + r, cy + r), a0, a0 + 90, fill=color, width=width)
 
     def arrow(self, x, y0, y1):
-        self.d.line((x, y0, x, y1 - 10), fill=YELLOW, width=3)
-        self.d.polygon([(x - 9, y1 - 12), (x + 9, y1 - 12), (x, y1)], fill=YELLOW)
+        self.d.line((x, y0, x, y1 - 10), fill=BLUE, width=3)
+        self.d.polygon([(x - 9, y1 - 12), (x + 9, y1 - 12), (x, y1)], fill=BLUE)
 
 
 def step_height(c, s, takes):
@@ -206,15 +211,16 @@ def draw(m, out):
 
     # top bar
     y = PAD
-    hub_mark(c.d, PAD, y, 64, YELLOW, INK, font(900, 22))
-    c.text(PAD + 84, y + 2, "AI BUILDERS HUB", font(900, 32), WHITE, track=2)
+    brand_mark(c.base, PAD, y, 64)
+    c.d = ImageDraw.Draw(c.base)
+    c.text(PAD + 84, y + 2, "BLUE COLLAR AI", font(900, 32), WHITE, track=2)
     mod = m.get("module") or {}
     sub = f"Module {mod.get('n')} · {mod.get('name')} map" if mod else "Process map"
     c.text(PAD + 84, y + 38, sub, font(400, 21), BODY)
     if m.get("updated"):
         pf = font(700, 19)
         label = "MAPPED " + nice_date(m["updated"]).upper()
-        c.pill(W - PAD - c.tw(label, pf, 1) - 32, y + 12, label, pf, YELLOW, border=YELLOW, track=1)
+        c.pill(W - PAD - c.tw(label, pf, 1) - 32, y + 12, label, pf, SKY, border=SKY, track=1)
     y += 64 + 40
 
     if m.get("example"):
@@ -223,7 +229,7 @@ def draw(m, out):
         y += 52
 
     eyebrow = (f"{mod.get('name')} map" if mod else "Process map").upper()
-    c.text(PAD, y, eyebrow, font(700, 21), YELLOW, track=3)
+    c.text(PAD, y, eyebrow, font(700, 21), SKY, track=3)
     y += 34
     for ln in title_lines:
         c.text(PAD, y, ln, title_f, WHITE)
@@ -252,7 +258,7 @@ def draw(m, out):
             v = str(b.get("value", ""))
             while c.tw(v, vf) > tw_ - 40 and vf.size > 26:
                 vf = font(900, vf.size - 2)
-            c.text(x + 22, y + 18, v, vf, YELLOW)
+            c.text(x + 22, y + 18, v, vf, SKY)
             c.para(x + 22, y + 80, b.get("label", ""), font(400, 21), tw_ - 40, BODY, max_lines=1)
         y += 150
 
@@ -265,9 +271,9 @@ def draw(m, out):
         c.text(lx, y + 15, label, lf, BODY)
         lx -= 30
         if kind == "solid":
-            c.d.rounded_rectangle((lx, y + 17, lx + 20, y + 37), radius=5, fill=YELLOW)
+            c.d.rounded_rectangle((lx, y + 17, lx + 20, y + 37), radius=5, fill=BLUE)
         else:
-            c.d.rounded_rectangle((lx, y + 17, lx + 20, y + 37), radius=5, outline=YELLOW, width=2)
+            c.d.rounded_rectangle((lx, y + 17, lx + 20, y + 37), radius=5, outline=BLUE, width=2)
         lx -= 26
     y += 70
 
@@ -279,13 +285,13 @@ def draw(m, out):
         if fork:
             c.dashed_box(box, 20, FAINT)
         else:
-            c.d.rounded_rectangle(box, radius=20, fill=SURFACE, outline=YELLOW if flag else BORDER, width=3 if flag else 2)
+            c.d.rounded_rectangle(box, radius=20, fill=SURFACE, outline=BLUE if flag else BORDER, width=3 if flag else 2)
             if flag:
                 tint = Image.new("RGBA", (W, c.h), (0, 0, 0, 0))
-                ImageDraw.Draw(tint).rounded_rectangle(box, radius=20, fill=YELLOW_SOFT)
+                ImageDraw.Draw(tint).rounded_rectangle(box, radius=20, fill=BLUE_SOFT)
                 c.base = Image.alpha_composite(c.base, tint)
                 c.d = ImageDraw.Draw(c.base)
-                c.d.rounded_rectangle(box, radius=20, outline=YELLOW, width=3)
+                c.d.rounded_rectangle(box, radius=20, outline=BLUE, width=3)
         # number, or a diamond for a decision
         cx, cy = PAD + 46, y + 48
         nf = font(700, 22)
@@ -294,10 +300,10 @@ def draw(m, out):
             n = str(i + 1)
             c.text(cx - c.tw(n, nf) / 2, cy - 14, n, nf, BODY)
         else:
-            col = YELLOW if flag else FAINT
+            col = BLUE if flag else FAINT
             c.d.ellipse((cx - 22, cy - 22, cx + 22, cy + 22), outline=col, width=2)
             n = str(i + 1)
-            c.text(cx - c.tw(n, nf) / 2, cy - 14, n, nf, YELLOW if flag else BODY)
+            c.text(cx - c.tw(n, nf) / 2, cy - 14, n, nf, SKY if flag else BODY)
         tx = PAD + 92
         right = W - PAD - 28
         time_s = s.get("time") if not fork else None
@@ -309,7 +315,7 @@ def draw(m, out):
             title_w -= 0
         c.para(tx, y + 24, s.get("title", ""), title_f2, title_w, WHITE, max_lines=1)
         if time_s:
-            col = YELLOW if flag else BODY
+            col = SKY if flag else BODY
             kx, ky = right - time_w + 10, y + 43
             c.d.ellipse((kx - 10, ky - 10, kx + 10, ky + 10), outline=col, width=2)
             c.d.line((kx, ky - 6, kx, ky, kx + 5, ky + 3), fill=col, width=2)
@@ -336,7 +342,7 @@ def draw(m, out):
             pf = font(700, 17)
             label = "ASSISTANT TAKES THIS"
             pw = c.tw(label, pf, 1) + 28
-            c.pill(W - PAD - pw - 20, y - 17, label, pf, INK, bg=YELLOW, padx=14, h=34, track=1)
+            c.pill(W - PAD - pw - 20, y - 17, label, pf, WHITE, bg=BLUE, padx=14, h=34, track=1)
         y += h
         if i < len(steps) - 1:
             c.arrow(PAD + 46, y + 4, y + gaps - 4)
@@ -346,16 +352,16 @@ def draw(m, out):
     if fs:
         box = (PAD, y, W - PAD, y + 180)
         tint = Image.new("RGBA", (W, c.h), (0, 0, 0, 0))
-        ImageDraw.Draw(tint).rounded_rectangle(box, radius=22, fill=YELLOW_SOFT)
+        ImageDraw.Draw(tint).rounded_rectangle(box, radius=22, fill=BLUE_SOFT)
         c.base = Image.alpha_composite(c.base, tint)
         c.d = ImageDraw.Draw(c.base)
-        c.d.rounded_rectangle(box, radius=22, outline=YELLOW, width=3)
-        c.text(PAD + 30, y + 26, "BUILDING FIRST", font(700, 20), YELLOW, track=3)
+        c.d.rounded_rectangle(box, radius=22, outline=BLUE, width=3)
+        c.text(PAD + 30, y + 26, "BUILDING FIRST", font(700, 20), SKY, track=3)
         save_w = 0
         if fs.get("saves"):
             sf = font(900, 34)
             save_w = c.tw(fs["saves"], sf)
-            c.text(W - PAD - 30 - save_w, y + 58, fs["saves"], sf, YELLOW)
+            c.text(W - PAD - 30 - save_w, y + 58, fs["saves"], sf, SKY)
             c.text(W - PAD - 30 - c.tw("back, on our estimate", font(400, 19)), y + 102, "back, on our estimate", font(400, 19), BODY)
         c.para(PAD + 30, y + 56, str(fs.get("name", "")).upper(), font(900, 36), INNER - 90 - save_w, WHITE, max_lines=1)
         names = []
@@ -370,7 +376,7 @@ def draw(m, out):
 
     y += 40
     c.d.line((PAD, y, W - PAD, y), fill=BORDER, width=2)
-    c.text(PAD, y + 22, "skool.com/ai-builders-hub", font(700, 21), BODY)
+    c.text(PAD, y + 22, "skool.com/blue-collar-ai", font(700, 21), BODY)
     if m.get("business"):
         bt = m["business"]
         c.text(W - PAD - c.tw(bt, font(400, 21)), y + 22, bt, font(400, 21), FAINT)

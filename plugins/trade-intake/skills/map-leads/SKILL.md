@@ -1,6 +1,6 @@
 ---
 name: map-leads
-description: Maps how a trade business finds its next jobs today, from spotting the work (tender portals, builders, Google, reviews, referrals, repeat customers) to deciding it's worth chasing, finding the right person, keeping the list and following up until the job comes up. Starts from their My Business folder from the AI Builders Hub welcome, then traces the last two jobs they won back to where each lead came from. Works edges first, the two jobs as test cases, the odd ones, the judgement calls and what has gone wrong. Draws a clickable map to check step by step, confirms a summary, and makes their lead generation map (a page, a picture to post in the Hub and a file). Then builds their first assistant from it (a tender watch, a follow-up list or a contact tidy-up), tries it once and helps them add it to Claude. Sends nothing. Use for /map-leads, "map my lead generation", "map where my work comes from", "lead generation setup", or Module 1 of the AI Builders Hub.
+description: Maps how a trade business finds its next jobs today, from spotting the work (tender portals, builders, Google, reviews, referrals, repeat customers) to deciding it's worth chasing, finding the right person, keeping the list and following up until the job comes up. Starts from their My Business folder from the Blue Collar AI welcome, then traces the last two jobs they won back to where each lead came from. Works edges first, the two jobs as test cases, the odd ones, the judgement calls and what has gone wrong. Draws a clickable map to check step by step, confirms a summary, and makes their lead generation map (a page, a picture to post in the Hub and a file). Then builds their first assistant from it (a tender watch, a follow-up list or a contact tidy-up), tries it once and helps them add it to Claude. Sends nothing. Use for /map-leads, "map my lead generation", "map where my work comes from", "lead generation setup", or its Blue Collar AI module.
 metadata:
   version: 0.1.0
 ---
@@ -351,7 +351,7 @@ header, re-make the file and offer it again.
 ```markdown
 **Done. Your lead generation map is ready.**
 
-**1. Keep it.** Download these three into your **AI Builders Hub → My Business** folder, in a new folder called **Lead generation**:
+**1. Keep it.** Download these three into your **Blue Collar AI → My Business** folder, in a new folder called **Lead generation**:
 - **lead-generation-map.html**: your map. Open it and tap any step for the detail.
 - **lead-generation-map.png**: the picture of it.
 - **lead-generation-map.md**: everything we worked out. Your next module reads this.

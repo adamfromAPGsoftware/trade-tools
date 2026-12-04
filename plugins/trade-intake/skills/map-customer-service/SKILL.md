@@ -1,6 +1,6 @@
 ---
 name: map-customer-service
-description: Maps how a trade business handles customer messages and orders today, from a message landing (email, phone, text, website form, a builder's or property manager's work order) to it being sorted, entered, answered and confirmed. Starts from their My Business folder from the AI Builders Hub welcome, then reads their last two real customer messages (one order, one question) and the replies that went back. Works edges first, the two messages as test cases, the odd ones, the judgement calls and what has gone wrong. Draws a clickable map to check step by step, confirms a summary, and makes their customer service map (a page, a picture to post in the Hub and a file). Then builds their first assistant from it (an order reader, an answer finder or job status replies), tries it on a real message and helps them add it to Claude. Sends nothing. Use for /map-customer-service, "map my customer service", "map how we handle orders", or Module 6 of the AI Builders Hub.
+description: Maps how a trade business handles customer messages and orders today, from a message landing (email, phone, text, website form, a builder's or property manager's work order) to it being sorted, entered, answered and confirmed. Starts from their My Business folder from the Blue Collar AI welcome, then reads their last two real customer messages (one order, one question) and the replies that went back. Works edges first, the two messages as test cases, the odd ones, the judgement calls and what has gone wrong. Draws a clickable map to check step by step, confirms a summary, and makes their customer service map (a page, a picture to post in the Hub and a file). Then builds their first assistant from it (an order reader, an answer finder or job status replies), tries it on a real message and helps them add it to Claude. Sends nothing. Use for /map-customer-service, "map my customer service", "map how we handle orders", or its Blue Collar AI module.
 metadata:
   version: 0.1.0
 ---
@@ -419,12 +419,12 @@ Send this, with their numbers and assistant filled in:
 ```markdown
 **Done. Your customer service map is ready.**
 
-**1. Keep it.** Download these three into your **AI Builders Hub → My Business** folder, in a new folder called **Customer service**:
+**1. Keep it.** Download these three into your **Blue Collar AI → My Business** folder, in a new folder called **Customer service**:
 - **customer-service-map.html**: your map. Open it and tap any step for the detail.
 - **customer-service-map.png**: the picture of it.
 - **customer-service-map.md**: everything we worked out. Your next module reads this.
 
-**2. Post it.** In the Hub, open **Module 6 · Customer service: post your map here** (it's pinned to the module's check-in lesson, or go to skool.com/ai-builders-hub/module-6-customer-service-post-your-map-here). Comment with the picture and paste this:
+**2. Post it.** In the Hub, open **Module 6 · Customer service: post your map here** (it's pinned to the module's check-in lesson, or go to skool.com/blue-collar-ai/module-6-customer-service-post-your-map-here). Comment with the picture and paste this:
 
 > My customer service map 👇 [15 to 20 messages a day · 10 min to enter a work order · about a day a week]. Building first: my order reader.
 

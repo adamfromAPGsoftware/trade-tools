@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fill the Hub process map template with one business's map JSON.
+"""Fill the Blue Collar AI process map template with one business's map JSON.
 
     python3 fill_map.py map.json quoting-map.html
 
