@@ -14,9 +14,9 @@ One **self-contained HTML page**, shown as an artifact. No outside scripts, font
 - **Forks:** if a step splits ("site visit or plans?"), show the decision as a diamond-badge card
   with both branches labelled in one line ("Homes → visit · Builders → plans"). Keep it to one or
   two forks; this is the big picture.
-- **Blue !** on the bottleneck steps, with the hours a week and the why in sky blue under the step.
-- **Blue Collar AI look:** navy `#0A1424`, panels `#13213A`, Collar Blue `#1A5CF0`, sky `#7DB4FF`, white text, body `#C4CEDE`, Space Grotesk (headlines Barlow Condensed). No yellow, no lime.
-  Dark in both themes (the Blue Collar AI brand is dark). Never red.
+- **Blue !** on the bottleneck steps, with the hours a week and the why in deep blue under the step.
+- **Blue Collar AI look, light:** page `#F5F6F8`, white cards, navy text `#0A1424`, body `#2E3A4D`, Collar Blue `#1A5CF0` only for the ! marks and outlines, deep blue `#0F3FB4` for the why. Space Grotesk (headlines Barlow Condensed). Every text colour meets WCAG AA. No yellow, no lime.
+  Light in both themes, for readability. Never red.
 - **Clock note** on slow waits ("waits for the office day").
 - **Legend** at the bottom, and a "Still done by hand" row of chips.
 - Light and dark colour sets; the page sets its own background. No customer or staff names.
@@ -52,8 +52,8 @@ Copy the shape; change the steps.
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coolabah Air map</title>
 <style>
-  :root { --bg:#0a1424; --dot:#16233b; --card:#13213a; --line:#2d4268; --ink:#ffffff; --body:#c4cede;
-          --accent:#1a5cf0; --soft:rgba(26,92,240,.12); --red:#7db4ff; --bang-ink:#ffffff; }
+  :root { --bg:#f5f6f8; --dot:#e3e7ed; --card:#ffffff; --line:#d5dbe4; --ink:#0a1424; --body:#2e3a4d;
+          --accent:#1a5cf0; --soft:#eef3fd; --red:#0f3fb4; --bang-ink:#ffffff; }
   body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.45 'Space Grotesk', system-ui, sans-serif;
          background-image:radial-gradient(circle, var(--dot) 1.5px, transparent 1.5px); background-size:32px 32px; }
   main { max-width:560px; margin:0 auto; padding:24px 16px 48px; }

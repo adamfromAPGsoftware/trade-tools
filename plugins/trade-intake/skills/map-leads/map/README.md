@@ -9,8 +9,9 @@ JSON file:
 | `<module>-map.png`: the picture of the flowchart (1200 px wide) | `scripts/map_card.py map.json <module>-map.png` | Posted on the module's map thread in the community |
 
 The layout belongs to `map-template.html` and the two scripts. Intakes only write the JSON; they
-never draw their own layout. Look: the Blue Collar AI brand (since 5 Dec 2026), Collar Blue `#1A5CF0` and sky `#7DB4FF`
-on navy `#0A1424`, Barlow Condensed and Space Grotesk (`assets/fonts/`, SIL Open Font Licence), the mark in `assets/`.
+never draw their own layout. Look: the Blue Collar AI brand, light (since 5 Dec 2026): navy `#0A1424` text on a soft grey
+`#F5F6F8` page, Collar Blue `#1A5CF0` only for small accents, every text colour WCAG AA, Barlow
+Condensed and Space Grotesk (`assets/fonts/`, SIL Open Font Licence), the mark in `assets/`.
 No yellow, no lime, never red. Example: `examples/tallowood-quoting.json`.
 
 ## map.json

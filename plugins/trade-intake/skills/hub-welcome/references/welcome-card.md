@@ -5,11 +5,12 @@ intro post, so everyone can see at a glance who they are, how their business run
 hurts. Drawn by `scripts/welcome_card.py` from a `card.json` you write. Only Pillow is needed,
 which Claude's code execution already has; the fonts (Barlow Condensed and Space Grotesk) and the Blue Collar AI mark ship in `assets/`.
 
-**The look is the Blue Collar AI brand** (changed 4 Dec 2026 from the old yellow AI Trade Office
-look): navy `#0A1424`, panels `#13213A`, Collar Blue `#1A5CF0`, sky `#7DB4FF` for labels and numbers,
-a blue-and-navy hazard band along the top, white ALL CAPS Barlow Condensed headline "HEY, I'M <NAME>",
-body `#C4CEDE` in Space Grotesk, the Blue Collar AI mark top left and `skool.com/blue-collar-ai` at the
-foot. **No yellow, no lime, never red.** Don't restyle it; the script owns the look.
+**The look is the Blue Collar AI brand, light** (Adam, 5 Dec 2026: light and really readable): a
+soft grey page `#F5F6F8`, white panels, navy `#0A1424` ALL CAPS Barlow Condensed headline "HEY, I'M
+<NAME>", body `#2E3A4D` in Space Grotesk, deep blue `#0F3FB4` for labels and numbers, Collar Blue
+`#1A5CF0` only for small accents (the ! marks, outlines, a thin bar along the top), the Blue Collar AI
+mark top left and `skool.com/blue-collar-ai` at the foot. Every text colour meets WCAG AA (4.5:1).
+**No yellow, no lime, never red.** Don't restyle it; the script owns the look.
 
 ## 1. Write card.json
 
@@ -69,8 +70,8 @@ last resort).
 
 Ask them to turn on **Settings → Capabilities → Code execution and file creation** and say "try
 again". If they can't, publish the card as a self-contained HTML artifact with the same sections,
-order and colours (`#0A1424` background, `#13213A` panels, blue `#1A5CF0` accents and ! marks,
-white Barlow Condensed headline, Space Grotesk body, both from Google Fonts), 800 px wide, and ask them to screenshot it.
+order and colours (`#F5F6F8` page, white panels, navy `#0A1424` text, blue `#1A5CF0` ! marks and
+outlines, Barlow Condensed headline, Space Grotesk body, both from Google Fonts), 800 px wide, and ask them to screenshot it.
 
 ## 5. Worked example
 

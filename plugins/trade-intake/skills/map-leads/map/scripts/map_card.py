@@ -9,9 +9,11 @@ forks) and what's being built first. The detail stays in the HTML map.
 
 Needs only Pillow. Fonts: Barlow Condensed and Space Grotesk (SIL Open Font Licence) in ../assets/fonts,
 and the Blue Collar AI mark in ../assets.
-Look: the Blue Collar AI brand (changed 5 Dec 2026 from the yellow AI Trade Office look): navy #0A1424,
-panels #13213A, Collar Blue #1A5CF0, sky #7DB4FF for labels and numbers, condensed ALL CAPS headlines,
-a blue-and-navy hazard band along the top. No yellow, no lime, never red.
+Look: the Blue Collar AI brand, light (Adam, 5 Dec 2026: "a light background ... really readable").
+Soft grey page #F5F6F8, white step boxes, navy ink #0A1424 text, Collar Blue #1A5CF0 only for small
+accents (outlines of the slow steps, arrows, a thin bar along the top) and Deep Blue #0F3FB4 for
+labels, numbers and times. Every text colour meets WCAG AA (4.5:1) on what it sits on. Condensed
+ALL CAPS headlines. No yellow, no lime, never red.
 """
 import json
 import sys
@@ -23,16 +25,17 @@ W = 1200
 PAD = 64
 INNER = W - 2 * PAD
 
-BG = (10, 20, 36)          # navy #0A1424
-SURFACE = (19, 33, 58)     # panel #13213A
-SURFACE_2 = (26, 44, 76)
-BORDER = (45, 66, 104)
-BLUE = (26, 92, 240)       # Collar Blue #1A5CF0: outlines, fills, the stripe
-BLUE_SOFT = (26, 92, 240, 34)
-SKY = (125, 180, 255)      # #7DB4FF: labels, numbers and times on navy
-WHITE = (255, 255, 255)
-BODY = (196, 206, 222)
-FAINT = (147, 163, 189)    # steel #93A3BD
+BG = (245, 246, 248)       # page #F5F6F8
+SURFACE = (255, 255, 255)  # white boxes
+SURFACE_2 = (238, 241, 245)
+BORDER = (213, 219, 228)   # #D5DBE4 hairlines
+BLUE = (26, 92, 240)       # Collar Blue #1A5CF0: outlines, arrows, the top bar
+BLUE_SOFT = (26, 92, 240, 14)
+SKY = (15, 63, 180)        # Deep Blue #0F3FB4: labels, numbers and times (8:1 on white)
+WHITE = (10, 20, 36)       # the text colour: Navy Ink #0A1424 (18:1 on white)
+ON_BLUE = (255, 255, 255)  # text on a Collar Blue fill
+BODY = (46, 58, 77)        # #2E3A4D (11:1 on white)
+FAINT = (85, 97, 117)      # #556175 (6.3:1 on white)
 INK = (10, 20, 36)
 
 HERE = Path(__file__).resolve().parent
@@ -109,7 +112,7 @@ class Card:
     def __init__(self, height):
         self.h = height
         self.base = Image.new("RGBA", (W, height), BG + (255,))
-        hazard(self.base, 0, 14, W, 40, BLUE + (255,), INK + (255,))
+        ImageDraw.Draw(self.base).rectangle((0, 0, W, 10), fill=BLUE + (255,))
         self.d = ImageDraw.Draw(self.base)
 
     def tw(self, s, f, track=0):
@@ -342,7 +345,7 @@ def draw(m, out):
             pf = font(700, 17)
             label = "ASSISTANT TAKES THIS"
             pw = c.tw(label, pf, 1) + 28
-            c.pill(W - PAD - pw - 20, y - 17, label, pf, WHITE, bg=BLUE, padx=14, h=34, track=1)
+            c.pill(W - PAD - pw - 20, y - 17, label, pf, ON_BLUE, bg=BLUE, padx=14, h=34, track=1)
         y += h
         if i < len(steps) - 1:
             c.arrow(PAD + 46, y + 4, y + gaps - 4)

@@ -8,9 +8,11 @@ Space Grotesk, SIL Open Font Licence) and the Blue Collar AI mark ship in ../ass
 fields are described in references/welcome-card.md.
 Missing optional fields are left off the card, never made up.
 
-Look: the Blue Collar AI brand (4 Dec 2026). Navy ink #0A1424, panels #13213A, Collar Blue
-#1A5CF0 for highlights, Sky #7DB4FF for labels and numbers on navy, Barlow Condensed ALL CAPS
-headlines, Space Grotesk for the rest, and the blue site-tape stripe along the top. No yellow,
+Look: the Blue Collar AI brand, light (Adam, 5 Dec 2026: "a light background ... really
+readable"). Soft grey page #F5F6F8, white panels, navy ink #0A1424 for text, Collar Blue #1A5CF0
+only for small accents (the ! marks, outlines, a thin bar along the top) and Deep Blue #0F3FB4
+for labels and numbers. Every text colour meets WCAG AA (4.5:1) on the colour it sits on; body
+text is 10:1 or better. Barlow Condensed ALL CAPS headlines, Space Grotesk for the rest. No yellow,
 no lime, no red.
 """
 import json
@@ -23,15 +25,17 @@ W = 1600
 PAD = 80
 INNER = W - 2 * PAD
 
-BG = (10, 20, 36)          # Navy Ink #0A1424
-SURFACE = (19, 33, 58)     # Panel #13213A, the cards
-SURFACE_2 = (26, 44, 76)   # step boxes
-BORDER = (45, 66, 104)     # reads on a phone
-BLUE = (26, 92, 240)       # Collar Blue #1A5CF0: bars, outlines, the callout, pills
-SKY = (125, 180, 255)      # Sky #7DB4FF: labels and numbers on navy, where Collar Blue is too dark
-WHITE = (255, 255, 255)
-BODY = (196, 206, 222)     # body text on navy
-FAINT = (147, 163, 189)    # Steel #93A3BD
+BG = (245, 246, 248)       # page #F5F6F8
+SURFACE = (255, 255, 255)  # white panels
+SURFACE_2 = (247, 248, 250) # step boxes inside a panel #F7F8FA
+BORDER = (213, 219, 228)   # #D5DBE4, hairlines
+TINT = (238, 243, 253)     # #EEF3FD, behind the callout
+BLUE = (26, 92, 240)       # Collar Blue #1A5CF0: ! marks, outlines, the top bar (5.1:1 on the page)
+SKY = (15, 63, 180)        # Deep Blue #0F3FB4: labels and numbers (8:1 on white)
+WHITE = (10, 20, 36)       # the text colour: Navy Ink #0A1424 (18:1 on white)
+ON_BLUE = (255, 255, 255)  # text on a Collar Blue fill (5.5:1)
+BODY = (46, 58, 77)        # #2E3A4D body text (11:1 on white)
+FAINT = (85, 97, 117)      # #556175 small print (6.3:1 on white)
 
 HERE = Path(__file__).resolve().parent
 FALLBACK = {
@@ -107,7 +111,7 @@ class Card:
     def __init__(self):
         h = 7000
         self.base = Image.new("RGBA", (W, h), BG + (255,))
-        hazard(self.base, 0, 20, W, 48, BLUE + (255,), BG + (255,))
+        ImageDraw.Draw(self.base).rectangle((0, 0, W, 12), fill=BLUE + (255,))
         self.bd = ImageDraw.Draw(self.base)
         self.ov = Image.new("RGBA", (W, h), (0, 0, 0, 0))
         self.d = ImageDraw.Draw(self.ov)
@@ -165,7 +169,7 @@ class Card:
         return cy + row_h
 
     def label(self, x, y, s):
-        """Sky ALL CAPS section label with a Collar Blue bar on the left."""
+        """Deep Blue ALL CAPS section label with a Collar Blue bar on the left."""
         f = font(700, 24)
         self.d.rectangle((x, y + 2, x + 5, y + 28), fill=BLUE)
         self.text(x + 20, y, s.upper(), f, SKY, track=3)
@@ -204,7 +208,7 @@ class Card:
         if meta:
             y = self.para(PAD, y + 4, meta, font(400, 30), INNER, BODY, max_lines=2)
         if c.get("role"):
-            _, y = self.pill(PAD, y + 28, c["role"].upper(), font(700, 24), WHITE, bg=BLUE, track=2)
+            _, y = self.pill(PAD, y + 28, c["role"].upper(), font(700, 24), ON_BLUE, bg=BLUE, track=2)
         if c.get("what_i_do"):
             y = self.para(PAD, y + 28, c["what_i_do"], font(400, 32), INNER, BODY, max_lines=3)
         self.y = y + 56
@@ -244,7 +248,7 @@ class Card:
                 x = PAD + 44 + i * (bw + gap)
                 hot = bool(s.get("pain"))
                 self.d.rounded_rectangle((x, ry, x + bw, ry + bh), radius=12, fill=SURFACE_2,
-                                          outline=BLUE if hot else BORDER, width=4 if hot else 2)
+                                          outline=BLUE if hot else BORDER, width=3 if hot else 2)
                 self.text(x + 20, ry + 18, f"{idx + 1:02d}", font(700, 26), SKY if hot else FAINT, track=2)
                 ty = self.para(x + 20, ry + 64, s["step"], font(700, 29), bw - 40, WHITE, max_lines=2)
                 who = " · ".join(v for v in [s.get("who"), s.get("tool")] if v)
@@ -254,7 +258,7 @@ class Card:
                     cx, cy = x + bw - 36, ry + 34
                     self.d.ellipse((cx - 18, cy - 18, cx + 18, cy + 18), fill=BLUE)
                     fb = font(900, 26)
-                    self.text(cx - self.tw("!", fb) / 2, cy - 17, "!", fb, WHITE)
+                    self.text(cx - self.tw("!", fb) / 2, cy - 17, "!", fb, ON_BLUE)
                 if i < len(row) - 1:
                     ax, ay = x + bw + 8, ry + bh / 2
                     self.d.line((ax, ay, ax + gap - 18, ay), fill=FAINT, width=3)
@@ -269,7 +273,7 @@ class Card:
                 self.d.polygon([(fx, y2 - 2), (fx - 9, y2 - 14), (fx + 9, y2 - 14)], fill=FAINT)
         bottom = y + len(rows) * bh + (len(rows) - 1) * 72 + 28
         self.d.ellipse((PAD + 44, bottom + 2, PAD + 72, bottom + 30), fill=BLUE)
-        self.text(PAD + 53, bottom + 1, "!", font(900, 22), WHITE)
+        self.text(PAD + 53, bottom + 1, "!", font(900, 22), ON_BLUE)
         self.text(PAD + 86, bottom + 1, "Where it slows down or still runs by hand", font(400, 24), BODY)
         bottom += 74
         self.panel(top, bottom)
@@ -316,7 +320,7 @@ class Card:
         yl = yr = top + 40
         if manual:
             yl = self.label(PAD + 44, yl, "Still done by hand")
-            yl = self.pills(PAD + 44, yl, manual, f, half, fg=WHITE, border=BLUE)
+            yl = self.pills(PAD + 44, yl, manual, f, half, fg=WHITE, border=BORDER)
         if tools:
             x = PAD + 44 + half + 48
             yr = self.label(x, yr, "Tools I use")
@@ -337,12 +341,12 @@ class Card:
         y = top + 44
         for i, (lab, val) in enumerate(rows):
             if i:
-                self.d.line((PAD + 48, y - 14, W - PAD - 48, y - 14), fill=(255, 255, 255, 70), width=2)
+                self.d.line((PAD + 48, y - 14, W - PAD - 48, y - 14), fill=BORDER, width=2)
                 y += 14
-            self.text(PAD + 48, y, lab.upper(), font(700, 22), (214, 228, 255), track=3)
+            self.text(PAD + 48, y, lab.upper(), font(700, 22), SKY, track=3)
             y = self.para(PAD + 48, y + 38, val, font(900, 38), INNER - 96, WHITE, max_lines=3) + 30
         bottom = y + 12
-        self.panel(top, bottom, fill=BLUE, outline=BLUE)
+        self.panel(top, bottom, fill=TINT, outline=BLUE)
         self.y = bottom + 44
 
     def footer(self, c):

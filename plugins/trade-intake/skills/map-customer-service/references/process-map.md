@@ -6,7 +6,7 @@ when they tap it.
 
 The layout belongs to `map/map-template.html` and the two scripts in `map/scripts/`. **You only
 write `map.json`.** Never draw your own layout, restyle it, or hand-write HTML. The look is Blue
-Collar AI's: Collar Blue and sky on navy, Barlow Condensed and Space Grotesk.
+Collar AI's, light: navy text on a soft grey page, blue accents, Barlow Condensed and Space Grotesk.
 
 ## 1. Write map.json
 
