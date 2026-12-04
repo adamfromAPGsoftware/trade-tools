@@ -40,7 +40,7 @@ You need a paid Claude plan (Pro is enough). The free plan can't add these.
 **On your computer** (this one step needs a computer)
 3. Go to **claude.ai** and log in with the same email.
 4. Click **Customize**, then **Plugins**, then **Add**, then **Add marketplace**.
-5. Paste this and click **Add**: `adamfromAPGsoftware/trade-tools`
+5. Paste this and click **Add**: `adamfromAPGsoftware/blue-collar-tools`
 6. Find **trade-intake** in the list and click **Install**.
 
 Done. It now works on your phone too.
@@ -58,7 +58,7 @@ Done. It now works on your phone too.
 
 That's it.
 
-Using Claude Code instead? `/plugin marketplace add adamfromAPGsoftware/trade-tools`, then
+Using Claude Code instead? `/plugin marketplace add adamfromAPGsoftware/blue-collar-tools`, then
 `/plugin install trade-intake@trade-tools`.
 
 ## What happens to my information?
