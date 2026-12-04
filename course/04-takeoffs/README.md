@@ -40,28 +40,28 @@ It hands back your own version of the map above, with your tools and your hours,
 - **Drawing finder** (connected): Finds the sheets you need in a 100-drawing pack
 - **Revision compare** (connected): What changed between the tender and construction drawings
 
-## The course in the Hub: Module 4 · Takeoffs from drawings (placeholders in Skool)
+## The course in Blue Collar AI: Module 4 · Takeoffs from drawings (placeholders in Skool)
 
 **Start here**
 
-1. [Watch it read a drawing](https://www.skool.com/ai-builders-hub/classroom/d4f10017bef4420692d4d8e6856b3eba?md=2563aa0323754e4193560b2d82869069)
-2. [What you get, and what you need to start](https://www.skool.com/ai-builders-hub/classroom/d4f10017bef4420692d4d8e6856b3eba?md=54d615b0218c4420837c669d4c28ef37)
+1. [Watch it read a drawing](https://www.skool.com/blue-collar-ai/classroom/d4f10017bef4420692d4d8e6856b3eba?md=2563aa0323754e4193560b2d82869069)
+2. [What you get, and what you need to start](https://www.skool.com/blue-collar-ai/classroom/d4f10017bef4420692d4d8e6856b3eba?md=54d615b0218c4420837c669d4c28ef37)
 
 **Set it up**
 
-1. [Install it and set up your symbol key](https://www.skool.com/ai-builders-hub/classroom/d4f10017bef4420692d4d8e6856b3eba?md=a90689f37ad84ef0a1b47596e6b3dd65)
+1. [Install it and set up your symbol key](https://www.skool.com/blue-collar-ai/classroom/d4f10017bef4420692d4d8e6856b3eba?md=a90689f37ad84ef0a1b47596e6b3dd65)
 
 **Use it on real jobs**
 
-1. [Your first drawing: counts and markup](https://www.skool.com/ai-builders-hub/classroom/d4f10017bef4420692d4d8e6856b3eba?md=146df6c385b645dca76e5950fa552972)
-2. [Check it against the drawing's own schedule](https://www.skool.com/ai-builders-hub/classroom/d4f10017bef4420692d4d8e6856b3eba?md=88f0c334b10047e997aebca6c07bd554)
-3. [Multi-sheet jobs](https://www.skool.com/ai-builders-hub/classroom/d4f10017bef4420692d4d8e6856b3eba?md=922b25ba7bf04613881cc7ae6d319bf6)
-4. [Push the counts into costing and quoting](https://www.skool.com/ai-builders-hub/classroom/d4f10017bef4420692d4d8e6856b3eba?md=33b08e2446f54f5fb9cbd86e00670307)
+1. [Your first drawing: counts and markup](https://www.skool.com/blue-collar-ai/classroom/d4f10017bef4420692d4d8e6856b3eba?md=146df6c385b645dca76e5950fa552972)
+2. [Check it against the drawing's own schedule](https://www.skool.com/blue-collar-ai/classroom/d4f10017bef4420692d4d8e6856b3eba?md=88f0c334b10047e997aebca6c07bd554)
+3. [Multi-sheet jobs](https://www.skool.com/blue-collar-ai/classroom/d4f10017bef4420692d4d8e6856b3eba?md=922b25ba7bf04613881cc7ae6d319bf6)
+4. [Push the counts into costing and quoting](https://www.skool.com/blue-collar-ai/classroom/d4f10017bef4420692d4d8e6856b3eba?md=33b08e2446f54f5fb9cbd86e00670307)
 
 **Check in**
 
-1. [7-day check-in: post your first takeoff](https://www.skool.com/ai-builders-hub/classroom/d4f10017bef4420692d4d8e6856b3eba?md=a496fddda0764da0be4eb0955aaff088)
+1. [7-day check-in: post your first takeoff](https://www.skool.com/blue-collar-ai/classroom/d4f10017bef4420692d4d8e6856b3eba?md=a496fddda0764da0be4eb0955aaff088)
 
-**Post your map:** [Takeoffs from drawings map thread](https://www.skool.com/ai-builders-hub/module-4-takeoffs-post-your-map-here), pinned to the module.
+**Post your map:** [Takeoffs from drawings map thread](https://www.skool.com/blue-collar-ai/module-4-takeoffs-post-your-map-here), pinned to the module.
 
 **Plugin:** Picture takeoff built. Member version needs the client's OK to film. Intake: map-takeoffs.

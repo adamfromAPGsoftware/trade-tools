@@ -1,7 +1,7 @@
 # Their lead generation map (the page and the picture)
 
 Step 7 (and step 9). The map is how they check you understood them, and what they keep and post in
-the Hub. It has two layers: a flowchart anyone gets at a glance, and the detail behind every step
+Blue Collar AI. It has two layers: a flowchart anyone gets at a glance, and the detail behind every step
 when they tap it.
 
 The layout belongs to `map/map-template.html` and the two scripts in `map/scripts/`. **You only

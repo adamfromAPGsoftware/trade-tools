@@ -10,7 +10,7 @@
     {
       "name": "trade-intake",
       "source": "./plugins/trade-intake",
-      "description": "New to Blue Collar AI? Start with /hub-welcome. Then map each part of your business: /map-leads, /map-sales, /map-quoting, /map-takeoffs, /map-purchasing, /map-customer-service and /map-admin."
+      "description": "New to Blue Collar AI? Start with /welcome. Then map each part of your business: /map-leads, /map-sales, /map-quoting, /map-takeoffs, /map-purchasing, /map-customer-service and /map-admin."
     }
   ]
 }

@@ -39,28 +39,28 @@ It hands back your own version of the map above, with your tools and your hours,
 - **Product answers** (connected): One place to ask, showing where each answer came from
 - **Where's my order** (connected): Status replies drafted from the job system
 
-## The course in the Hub: Module 6 · Customer service and orders (placeholders in Skool)
+## The course in Blue Collar AI: Module 6 · Customer service and orders (placeholders in Skool)
 
 **Start here**
 
-1. [Watch it check a real order](https://www.skool.com/ai-builders-hub/classroom/4e59aba4c93e4c13b9d13cad3a385544?md=1e74dac9c0944f02af07b9b41896cef2)
-2. [What you get, and what you need to start](https://www.skool.com/ai-builders-hub/classroom/4e59aba4c93e4c13b9d13cad3a385544?md=6db0fece74954c419f488c6dab0bd80a)
+1. [Watch it check a real order](https://www.skool.com/blue-collar-ai/classroom/4e59aba4c93e4c13b9d13cad3a385544?md=1e74dac9c0944f02af07b9b41896cef2)
+2. [What you get, and what you need to start](https://www.skool.com/blue-collar-ai/classroom/4e59aba4c93e4c13b9d13cad3a385544?md=6db0fece74954c419f488c6dab0bd80a)
 
 **Set it up**
 
-1. [Install it: price list, stock and customers](https://www.skool.com/ai-builders-hub/classroom/4e59aba4c93e4c13b9d13cad3a385544?md=3637d4c81254407ca01276fe065f665b)
+1. [Install it: price list, stock and customers](https://www.skool.com/blue-collar-ai/classroom/4e59aba4c93e4c13b9d13cad3a385544?md=3637d4c81254407ca01276fe065f665b)
 
 **Use it on real jobs**
 
-1. [Your first real order: check, two questions, go](https://www.skool.com/ai-builders-hub/classroom/4e59aba4c93e4c13b9d13cad3a385544?md=e6ecde4e8409469a9fc6d66098cba483)
-2. [The paperwork: sales order, confirmation, PO](https://www.skool.com/ai-builders-hub/classroom/4e59aba4c93e4c13b9d13cad3a385544?md=e55c8c3aa6a049619cf96ab2df2fe0cc)
-3. [Teach it your customers' product codes once](https://www.skool.com/ai-builders-hub/classroom/4e59aba4c93e4c13b9d13cad3a385544?md=16bcff7609434bbf936896e34e83dee2)
-4. [Batch 10 orders at once](https://www.skool.com/ai-builders-hub/classroom/4e59aba4c93e4c13b9d13cad3a385544?md=e581f1d2c4004d8ca863c7a99f4eb491)
+1. [Your first real order: check, two questions, go](https://www.skool.com/blue-collar-ai/classroom/4e59aba4c93e4c13b9d13cad3a385544?md=e6ecde4e8409469a9fc6d66098cba483)
+2. [The paperwork: sales order, confirmation, PO](https://www.skool.com/blue-collar-ai/classroom/4e59aba4c93e4c13b9d13cad3a385544?md=e55c8c3aa6a049619cf96ab2df2fe0cc)
+3. [Teach it your customers' product codes once](https://www.skool.com/blue-collar-ai/classroom/4e59aba4c93e4c13b9d13cad3a385544?md=16bcff7609434bbf936896e34e83dee2)
+4. [Batch 10 orders at once](https://www.skool.com/blue-collar-ai/classroom/4e59aba4c93e4c13b9d13cad3a385544?md=e581f1d2c4004d8ca863c7a99f4eb491)
 
 **Check in**
 
-1. [7-day check-in: post your first order](https://www.skool.com/ai-builders-hub/classroom/4e59aba4c93e4c13b9d13cad3a385544?md=a7d45c29b8d3487a98257cb425cd5c02)
+1. [7-day check-in: post your first order](https://www.skool.com/blue-collar-ai/classroom/4e59aba4c93e4c13b9d13cad3a385544?md=a7d45c29b8d3487a98257cb425cd5c02)
 
-**Post your map:** [Customer service and orders map thread](https://www.skool.com/ai-builders-hub/module-6-customer-service-post-your-map-here), pinned to the module.
+**Post your map:** [Customer service and orders map thread](https://www.skool.com/blue-collar-ai/module-6-customer-service-post-your-map-here), pinned to the module.
 
 **Plugin:** Course live in Skool. The member plugin isn't built yet.

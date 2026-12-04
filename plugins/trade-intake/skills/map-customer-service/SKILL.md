@@ -1,6 +1,6 @@
 ---
 name: map-customer-service
-description: Maps how a trade business handles customer messages and orders today, from a message landing (email, phone, text, website form, a builder's or property manager's work order) to it being sorted, entered, answered and confirmed. Starts from their My Business folder from the Blue Collar AI welcome, then reads their last two real customer messages (one order, one question) and the replies that went back. Works edges first, the two messages as test cases, the odd ones, the judgement calls and what has gone wrong. Draws a clickable map to check step by step, confirms a summary, and makes their customer service map (a page, a picture to post in the Hub and a file). Then builds their first assistant from it (an order reader, an answer finder or job status replies), tries it on a real message and helps them add it to Claude. Sends nothing. Use for /map-customer-service, "map my customer service", "map how we handle orders", or its Blue Collar AI module.
+description: Maps how a trade business handles customer messages and orders today, from a message landing (email, phone, text, website form, a builder's or property manager's work order) to it being sorted, entered, answered and confirmed. Starts from their My Business folder from the Blue Collar AI welcome, then reads their last two real customer messages (one order, one question) and the replies that went back. Works edges first, the two messages as test cases, the odd ones, the judgement calls and what has gone wrong. Draws a clickable map to check step by step, confirms a summary, and makes their customer service map (a page, a picture to post in Blue Collar AI and a file). Then builds their first assistant from it (an order reader, an answer finder or job status replies), tries it on a real message and helps them add it to Claude. Sends nothing. Use for /map-customer-service, "map my customer service", "map how we handle orders", or its Blue Collar AI module.
 metadata:
   version: 0.1.0
 ---
@@ -29,7 +29,7 @@ hand. Listen for each of these.
 
 ## The order, and why
 
-1. **Start from what they already told the Hub** (step 2): their My Business folder.
+1. **Start from what they already told /welcome** (step 2): their My Business folder.
 2. **Edges first** (Part 1): what kinds of messages arrive, where, who sees them, what "done" is.
 3. **The normal way, on their two real messages** (Parts 2 to 5): "then what happens?", who, in
    which software, how long, waiting on what, and at every fork "what decides which way it goes?"
@@ -39,7 +39,7 @@ hand. Listen for each of these.
 7. **Their map file**, saved to My Business (`references/map-file.md`).
 8. **Their first assistant**: built from the map file, tried once on Message 1, added to Claude
    (`references/first-assistant.md`).
-9. **Keep it and post it**: My Business, and the Module 6 map thread in the Hub.
+9. **Keep it and post it**: My Business, and the Module 6 map thread in Blue Collar AI.
 
 Keep a **running step list** from Part 1 on (number, who, what, software, how long, waiting on,
 where it goes wrong); it becomes the map. Any "don't know" goes on the **parking list**.
@@ -107,7 +107,7 @@ where it goes wrong); it becomes the map. Any "don't know" goes on the **parking
 
 I'll learn how messages come in and get answered, draw it as your map so you can check it, then build your first assistant from it. Type or just talk (the microphone button); rough answers are fine.
 
-**First, drop in your My Business folder** from the Hub welcome (the zip is fine). It saves us going over the basics again.
+**First, drop in your My Business folder** from /welcome (the zip is fine). It saves us going over the basics again.
 
 **Then your last two real customer messages that took some work**, with the reply that went back. One order and one question is perfect: a work order or purchase order, an email asking for a job, a "when are you starting?". Screenshots and forwarded emails are fine. **Blur or crop out names, phone numbers and emails** if you can; I'll leave them out either way.
 
@@ -424,7 +424,7 @@ Send this, with their numbers and assistant filled in:
 - **customer-service-map.png**: the picture of it.
 - **customer-service-map.md**: everything we worked out. Your next module reads this.
 
-**2. Post it.** In the Hub, open **Module 6 · Customer service: post your map here** (it's pinned to the module's check-in lesson, or go to skool.com/blue-collar-ai/module-6-customer-service-post-your-map-here). Comment with the picture and paste this:
+**2. Post it.** In Blue Collar AI, open **Module 6 · Customer service: post your map here** (it's pinned to the module's check-in lesson, or go to skool.com/blue-collar-ai/module-6-customer-service-post-your-map-here). Comment with the picture and paste this:
 
 > My customer service map 👇 [15 to 20 messages a day · 10 min to enter a work order · about a day a week]. Building first: my order reader.
 

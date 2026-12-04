@@ -28,7 +28,7 @@ it.
 My Business/
   README.md                    what's in here and what to do with it (template below)
   profile.md                   the shared business profile Adam's tools and later lessons read
-  hub-profile.md               the full profile (template below); also the file for Adam
+  welcome-profile.md               the full profile (template below); also the file for Adam
   answers.md                   every question asked and their answer, as tables, incl. parking list
   how-we-run.html              the confirmed process drawing
   bottlenecks.md               ranked table, hours, why, what to automate first, what stays your call
@@ -41,7 +41,7 @@ My Business/
 
 - **`profile.md`** is the shared business profile the community's other tools and the trade intakes read,
   so the member never answers "what do you do?" twice. Copy the "Business" and "How the business
-  runs" sections of `hub-profile.md` into it with the heading `# <Business>: business profile`.
+  runs" sections of `welcome-profile.md` into it with the heading `# <Business>: business profile`.
 - **`answers.md`** is the raw record: one table per part (`| Q | Asked | Their answer | Status |`,
   status confirmed, from website, assumed or UNCONFIRMED), then the parking list. Nothing gathered
   is left out of the folder except what rule 3 to 5 of the skill keep out everywhere.
@@ -66,21 +66,21 @@ My Business/
 | instructions-for-claude.md | Paste into Claude's settings so it knows you |
 | profile.md | Adam's tools and later lessons read this, so you never repeat yourself |
 | answers.md | Every question and your answer |
-| hub-profile.md | Everything in one file |
+| welcome-profile.md | Everything in one file |
 
 **Keep this folder in Documents → Blue Collar AI → My Business.** Later lessons use it.
 
 **Your next step:** <the one row from "Your next step" below>
 ```
 
-## 3. hub-profile.md template
+## 3. welcome-profile.md template
 
 A YAML block at the top (for Adam), then plain sections a person can read. Unknown is `not given`;
 defaults are marked `(assumed)`. Worked example, all made up:
 
 ````markdown
 ---
-intake: hub-welcome
+intake: welcome
 intake_version: 0.1.0
 status: complete              # complete | incomplete
 date: 2026-10-15

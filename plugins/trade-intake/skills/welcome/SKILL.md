@@ -1,6 +1,6 @@
 ---
-name: hub-welcome
-description: Welcomes a new Blue Collar AI member with a short, visual question-and-answer about who they are, what they do, what they want from Blue Collar AI, how their business runs from enquiry to paid, and where it slows down or is still done by hand. Every question is shown as a table with numbered options, so it can be answered on a phone with a number or a few spoken words. Draws their process for them to check, then makes a big welcome card picture (PNG) to attach to their intro post, a ready-to-paste intro post, and a My Business folder zip (everything gathered: profile, answers, process map, bottleneck list, instructions for Claude, the card and their next step) and tells them to keep it in Documents → Blue Collar AI for later lessons. Use whenever someone types /hub-welcome, says "welcome me", "Hub intro", "Blue Collar AI intro", "set me up for the community", "make my intro post", or has just installed the plugin from Blue Collar AI and asks what to do first.
+name: welcome
+description: Welcomes a new Blue Collar AI member with a short, visual question-and-answer about who they are, what they do, what they want from Blue Collar AI, how their business runs from enquiry to paid, and where it slows down or is still done by hand. Every question is shown as a table with numbered options, so it can be answered on a phone with a number or a few spoken words. Draws their process for them to check, then makes a big welcome card picture (PNG) to attach to their intro post, a ready-to-paste intro post, and a My Business folder zip (everything gathered: profile, answers, process map, bottleneck list, instructions for Claude, the card and their next step) and tells them to keep it in Documents → Blue Collar AI for later lessons. Use whenever someone types /welcome, says "welcome me", "Blue Collar AI intro", "set me up for the community", "make my intro post", or has just installed the plugin from Blue Collar AI and asks what to do first.
 metadata:
   version: 0.1.0
 ---
@@ -389,6 +389,6 @@ If it is, show:
 "Send it to Adam so he knows where to point you? (1 Yes, send it · 2 No thanks)". Only a clear yes
 sends. On yes: set `consent_to_send: yes`, `sent_via: submit_intake` in the profile header, say
 "Your Claude app will ask you to allow it. Tap Allow.", and call `submit_intake` with the profile's
-full text, the business name, job type `hub-welcome` and `consent: true`. On no, a failed send or no
+full text, the business name, job type `welcome` and `consent: true`. On no, a failed send or no
 tool: set `sent_via: not sent` (or `owner (posted card only)`), and close with "All done. Post your
 card and say g'day. See you in there." If they said "posted", set `card_posted: yes` in the profile.

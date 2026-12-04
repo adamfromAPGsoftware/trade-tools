@@ -1,5 +1,5 @@
 {
-  "about": "Source for course/<module>/README.md and hub-map.json. Edit this, then run python3 tools/build_course.py. Process maps and hours come from APG audits of real businesses, anonymised; hours are staff estimates.",
+  "about": "Source for course/<module>/README.md and course-map.json. Edit this, then run python3 tools/build_course.py. Process maps and hours come from APG audits of real businesses, anonymised; hours are staff estimates.",
   "updated": "2026-10-22",
   "modules": [
     {
@@ -305,7 +305,7 @@
         ]
       },
       "plugin_status": "map-sales built. No member plugin yet",
-      "map_thread": "https://www.skool.com/ai-builders-hub/module-2-sales-post-your-map-here"
+      "map_thread": "https://www.skool.com/blue-collar-ai/module-2-sales-post-your-map-here"
     },
     {
       "n": 3,
@@ -468,7 +468,7 @@
         ]
       },
       "plugin_status": "Quoting plugin v0.1 built, to test before filming. Intake: map-quoting",
-      "map_thread": "https://www.skool.com/ai-builders-hub/module-3-quoting-post-your-map-here"
+      "map_thread": "https://www.skool.com/blue-collar-ai/module-3-quoting-post-your-map-here"
     },
     {
       "n": 4,
@@ -618,7 +618,7 @@
         ]
       },
       "plugin_status": "Picture takeoff built. Member version needs the client's OK to film. Intake: map-takeoffs",
-      "map_thread": "https://www.skool.com/ai-builders-hub/module-4-takeoffs-post-your-map-here"
+      "map_thread": "https://www.skool.com/blue-collar-ai/module-4-takeoffs-post-your-map-here"
     },
     {
       "n": 5,
@@ -914,7 +914,7 @@
         ]
       },
       "plugin_status": "Course live in Skool. The member plugin isn't built yet",
-      "map_thread": "https://www.skool.com/ai-builders-hub/module-6-customer-service-post-your-map-here"
+      "map_thread": "https://www.skool.com/blue-collar-ai/module-6-customer-service-post-your-map-here"
     },
     {
       "n": 7,
@@ -1220,7 +1220,7 @@
       },
       "plugin_status": "Not built yet",
       "parked": true,
-      "parked_note": "Parked 22 Oct 2026 (Adam): more enterprise than the Hub needs for now. Its Skool course is to be deleted."
+      "parked_note": "Parked 22 Oct 2026 (Adam): more enterprise than Blue Collar AI needs for now. Its Skool course is to be deleted."
     },
     {
       "n": 9,
@@ -1373,7 +1373,7 @@
       },
       "plugin_status": "Not built yet",
       "parked": true,
-      "parked_note": "Parked 22 Oct 2026 (Adam): more enterprise than the Hub needs for now. Its Skool course is to be deleted."
+      "parked_note": "Parked 22 Oct 2026 (Adam): more enterprise than Blue Collar AI needs for now. Its Skool course is to be deleted."
     },
     {
       "n": 10,
@@ -1526,7 +1526,7 @@
       },
       "plugin_status": "Not built yet",
       "parked": true,
-      "parked_note": "Parked 22 Oct 2026 (Adam): more enterprise than the Hub needs for now. Its Skool course is to be deleted."
+      "parked_note": "Parked 22 Oct 2026 (Adam): more enterprise than Blue Collar AI needs for now. Its Skool course is to be deleted."
     }
   ]
 }

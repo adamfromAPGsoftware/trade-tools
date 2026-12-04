@@ -1,6 +1,6 @@
 ---
 name: map-admin
-description: Maps how a trade business runs its office week today, from supplier bills arriving to being checked, approved, paid and filed; timesheets to payroll; invoices out and debtors chased; and the weekly numbers. Starts from their My Business folder from the Blue Collar AI welcome, then walks through last week: one supplier bill from arrival to paid, and one pay run (or one overdue invoice chased, if they have no staff). Works edges first, the two as test cases, the odd ones, the judgement calls and what has gone wrong. Draws a clickable map to check step by step, confirms a summary, and makes their admin map (a page, a picture to post in the Hub and a file). Then builds their first assistant from it (a bill checker or a debtor chase list) and helps them add it to Claude. Never records anyone's pay, tax file number, super or bank details. Sends nothing. Use for /map-admin, "map my admin", "map my office week", "finance and admin setup", or its Blue Collar AI module.
+description: Maps how a trade business runs its office week today, from supplier bills arriving to being checked, approved, paid and filed; timesheets to payroll; invoices out and debtors chased; and the weekly numbers. Starts from their My Business folder from the Blue Collar AI welcome, then walks through last week: one supplier bill from arrival to paid, and one pay run (or one overdue invoice chased, if they have no staff). Works edges first, the two as test cases, the odd ones, the judgement calls and what has gone wrong. Draws a clickable map to check step by step, confirms a summary, and makes their admin map (a page, a picture to post in Blue Collar AI and a file). Then builds their first assistant from it (a bill checker or a debtor chase list) and helps them add it to Claude. Never records anyone's pay, tax file number, super or bank details. Sends nothing. Use for /map-admin, "map my admin", "map my office week", "finance and admin setup", or its Blue Collar AI module.
 metadata:
   version: 0.1.0
 ---
@@ -29,7 +29,7 @@ systems. Listen for each of these.
 
 ## The order, and why
 
-1. **Start from what they already told the Hub** (step 2): their My Business folder.
+1. **Start from what they already told /welcome** (step 2): their My Business folder.
 2. **Edges first** (Part 1): what the office week looks like, who does what, which software.
 3. **The normal way, on last week's bill and pay run** (Parts 2 to 5): "then what happens?", who, in
    which software, how long, at every fork "what decides which way it goes?"
@@ -39,7 +39,7 @@ systems. Listen for each of these.
 7. **Their map file**, saved to My Business (`references/map-file.md`).
 8. **Their first assistant**: built from the map file, tried once, added to Claude
    (`references/first-assistant.md`).
-9. **Keep it and post it**: My Business, and the Module 7 map thread in the Hub.
+9. **Keep it and post it**: My Business, and the Module 7 map thread in Blue Collar AI.
 
 Keep a **running step list** from Part 1 on (number, who, what, software, how long, waiting on,
 where it goes wrong); it becomes the map. Any "don't know" goes on the **parking list**.
@@ -107,7 +107,7 @@ where it goes wrong); it becomes the map. Any "don't know" goes on the **parking
 
 I'll learn how bills, the pay run and chasing money work today, draw it as your map so you can check it, then build your first assistant from it. Type or just talk (the microphone button); rough answers are fine.
 
-**First, drop in your My Business folder** from the Hub welcome (the zip is fine). It saves us going over the basics again.
+**First, drop in your My Business folder** from /welcome (the zip is fine). It saves us going over the basics again.
 
 **Then, if you have them, from last week:**
 1. **One supplier bill**, with the order and delivery docket it matches if you keep those
@@ -347,7 +347,7 @@ header, re-make the file and offer it again.
 - **admin-map.png**: the picture of it.
 - **admin-map.md**: everything we worked out. Your next module reads this.
 
-**2. Post it.** In the Hub, open the **Module 7 · Admin** map thread in 🗺️ Your maps (it's pinned to the module's lessons). Comment with the picture and paste this:
+**2. Post it.** In Blue Collar AI, open the **Module 7 · Admin** map thread in 🗺️ Your maps (it's pinned to the module's lessons). Comment with the picture and paste this:
 
 > My admin map 👇 [25 bills a week · 3 h on bills · 6 invoices over 30 days]. Building first: my bill checker.
 

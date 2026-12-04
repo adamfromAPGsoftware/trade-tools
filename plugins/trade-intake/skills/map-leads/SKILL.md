@@ -1,6 +1,6 @@
 ---
 name: map-leads
-description: Maps how a trade business finds its next jobs today, from spotting the work (tender portals, builders, Google, reviews, referrals, repeat customers) to deciding it's worth chasing, finding the right person, keeping the list and following up until the job comes up. Starts from their My Business folder from the Blue Collar AI welcome, then traces the last two jobs they won back to where each lead came from. Works edges first, the two jobs as test cases, the odd ones, the judgement calls and what has gone wrong. Draws a clickable map to check step by step, confirms a summary, and makes their lead generation map (a page, a picture to post in the Hub and a file). Then builds their first assistant from it (a tender watch, a follow-up list or a contact tidy-up), tries it once and helps them add it to Claude. Sends nothing. Use for /map-leads, "map my lead generation", "map where my work comes from", "lead generation setup", or its Blue Collar AI module.
+description: Maps how a trade business finds its next jobs today, from spotting the work (tender portals, builders, Google, reviews, referrals, repeat customers) to deciding it's worth chasing, finding the right person, keeping the list and following up until the job comes up. Starts from their My Business folder from the Blue Collar AI welcome, then traces the last two jobs they won back to where each lead came from. Works edges first, the two jobs as test cases, the odd ones, the judgement calls and what has gone wrong. Draws a clickable map to check step by step, confirms a summary, and makes their lead generation map (a page, a picture to post in Blue Collar AI and a file). Then builds their first assistant from it (a tender watch, a follow-up list or a contact tidy-up), tries it once and helps them add it to Claude. Sends nothing. Use for /map-leads, "map my lead generation", "map where my work comes from", "lead generation setup", or its Blue Collar AI module.
 metadata:
   version: 0.1.0
 ---
@@ -37,7 +37,7 @@ Q2 decides which. Ask the parts that apply and skip the rest.
 
 ## The order, and why
 
-1. **Start from what they already told the Hub** (step 2): their My Business folder.
+1. **Start from what they already told /welcome** (step 2): their My Business folder.
 2. **Edges first** (Part 1): where work comes from, which pays best, who looks after it.
 3. **The normal way, on the last two jobs they won** (Parts 2 to 5): "then what happens?", who, in
    which software, how long, at every fork "what decides which way it goes?"
@@ -47,7 +47,7 @@ Q2 decides which. Ask the parts that apply and skip the rest.
 7. **Their map file**, saved to My Business (`references/map-file.md`).
 8. **Their first assistant**: built from the map file, tried once, added to Claude
    (`references/first-assistant.md`).
-9. **Keep it and post it**: My Business, and the Module 1 map thread in the Hub.
+9. **Keep it and post it**: My Business, and the Module 1 map thread in Blue Collar AI.
 
 Keep a **running step list** from Part 1 on (number, who, what, software, how long, waiting on,
 where it goes wrong); it becomes the map. Any "don't know" goes on the **parking list**.
@@ -113,7 +113,7 @@ where it goes wrong); it becomes the map. Any "don't know" goes on the **parking
 
 I'll learn how you find work today, from spotting it to following up, draw it as your map so you can check it, then build your first assistant from it. Type or just talk (the microphone button); rough answers are fine.
 
-**First, drop in your My Business folder** from the Hub welcome (the zip is fine). It saves us going over the basics again.
+**First, drop in your My Business folder** from /welcome (the zip is fine). It saves us going over the basics again.
 
 **Then think of the last two jobs you won.** We'll trace each back to where it came from. If you have them, these help:
 1. **A tender alert email** or a screenshot of your tender portal
@@ -356,7 +356,7 @@ header, re-make the file and offer it again.
 - **lead-generation-map.png**: the picture of it.
 - **lead-generation-map.md**: everything we worked out. Your next module reads this.
 
-**2. Post it.** In the Hub, open the **Module 1 · Lead generation** map thread in 🗺️ Your maps (it's pinned to the module's lessons). Comment with the picture and paste this:
+**2. Post it.** In Blue Collar AI, open the **Module 1 · Lead generation** map thread in 🗺️ Your maps (it's pinned to the module's lessons). Comment with the picture and paste this:
 
 > My lead generation map 👇 [35 leads a month · 15 quotes · 5 jobs]. Building first: my follow-up list.
 

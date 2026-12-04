@@ -1,22 +1,22 @@
-# AI Builders Hub
+# Blue Collar AI trade tools
 
-The plugins, lessons and module map for the [AI Builders Hub](https://www.skool.com/ai-builders-hub).
+The plugins, lessons and module map for [Blue Collar AI](https://www.skool.com/blue-collar-ai).
 The plugins install as the **trade-tools** marketplace.
 
 Short question-and-answer setups for trade businesses. Each one asks how you do a job today, then
 builds you your own Claude skill for that job, ready to add to Cowork. You also get one summary file
 you can send to Adam if you'd like his help taking it further.
 
-**New to the AI Builders Hub? Start with /hub-welcome.** About 15 minutes of quick questions about
-you, your goals and how your business runs. You get a welcome card picture to post on the Hub's
-pinned Stage 1 thread, your intro post words, and a starter pack. Posting the card finishes the Hub's intro.
+**New to Blue Collar AI? Start with /welcome.** About 15 minutes of quick questions about
+you, your goals and how your business runs. You get a welcome card picture to post on the pinned
+Stage 1 thread, your intro post words, and a starter pack. Posting the card finishes Stage 1.
 
 Then map each part of your business, one module at a time. Each one maps how you do it today and
 builds your first assistant from that map:
 
 | Type this | Module | For |
 |---|---|---|
-| **/hub-welcome** | Stage 1 | Your Hub intro: who you are, how your business runs, your welcome card |
+| **/welcome** | Stage 1 | Your intro: who you are, how your business runs, your welcome card |
 | **/map-leads** | 1 | Where your work comes from, and following it up |
 | **/map-sales** | 2 | How enquiries come in and become jobs |
 | **/map-quoting** | 3 | How you quote |
@@ -40,7 +40,7 @@ You need a paid Claude plan (Pro is enough). The free plan can't add these.
 **On your computer** (this one step needs a computer)
 3. Go to **claude.ai** and log in with the same email.
 4. Click **Customize**, then **Plugins**, then **Add**, then **Add marketplace**.
-5. Paste this and click **Add**: `adamfromAPGsoftware/ai-builders-hub`
+5. Paste this and click **Add**: `adamfromAPGsoftware/trade-tools`
 6. Find **trade-intake** in the list and click **Install**.
 
 Done. It now works on your phone too.
@@ -58,7 +58,7 @@ Done. It now works on your phone too.
 
 That's it.
 
-Using Claude Code instead? `/plugin marketplace add adamfromAPGsoftware/ai-builders-hub`, then
+Using Claude Code instead? `/plugin marketplace add adamfromAPGsoftware/trade-tools`, then
 `/plugin install trade-intake@trade-tools`.
 
 ## What happens to my information?
@@ -70,10 +70,10 @@ to Adam or anyone else unless you share the file yourself. Never put passwords o
 
 | Path | What it is |
 |---|---|
-| `plugins/trade-intake/` | The plugin members install: `/hub-welcome` and the intakes |
-| `course/` | One folder per Hub module: the typical process, where the time goes, the intake, the skills and the course lessons. [Start here](course/README.md) |
-| `course/modules.json` | The one source for `course/` and `hub-map.json`. Edit this, then run `python3 tools/build_course.py` |
-| `hub-map.json` | What exists in the Hub: stages, modules, lessons (with Skool ids) and skills, so a skill can point a member to the right lesson |
+| `plugins/trade-intake/` | The plugin members install: `/welcome` and the intakes |
+| `course/` | One folder per module: the typical process, where the time goes, the intake, the skills and the course lessons. [Start here](course/README.md) |
+| `course/modules.json` | The one source for `course/` and `course-map.json`. Edit this, then run `python3 tools/build_course.py` |
+| `course-map.json` | What exists in Blue Collar AI: stages, modules, lessons (with Skool ids) and skills, so a skill can point a member to the right lesson |
 
 The module process maps come from APG's audits of real businesses, anonymised. Hours are staff
 estimates, not measurements.
