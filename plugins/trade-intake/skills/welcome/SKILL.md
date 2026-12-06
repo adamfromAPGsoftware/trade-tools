@@ -1,6 +1,6 @@
 ---
 name: welcome
-description: Welcomes a new Blue Collar AI member with a short, visual question-and-answer about who they are, what they do, what they want from Blue Collar AI, how their business runs from enquiry to paid, and where it slows down or is still done by hand. Every question is shown as a table with numbered options, so it can be answered on a phone with a number or a few spoken words. Draws their process for them to check, then makes a big welcome card picture (PNG) to attach to their intro post, a ready-to-paste intro post, and a My Business folder zip (everything gathered: profile, answers, process map, bottleneck list, instructions for Claude, the card and their next step) and tells them to keep it in Documents → Blue Collar AI for later lessons. Use whenever someone types /welcome, says "welcome me", "Blue Collar AI intro", "set me up for the community", "make my intro post", or has just installed the plugin from Blue Collar AI and asks what to do first.
+description: Welcomes a new Blue Collar AI member with a short, visual question-and-answer about who they are, what they do, what they want from Blue Collar AI, how their business runs from enquiry to paid, and where it slows down or is still done by hand. Every question is shown as a table with numbered options, so it can be answered on a phone with a number or a few spoken words. Draws their process for them to check, then makes a big landscape welcome card picture (PNG, with their company logo where there is one) to attach to their intro post, a ready-to-paste intro post, and a My Business folder zip (everything gathered: profile, answers, process map, bottleneck list, instructions for Claude, the card and their next step) and tells them to keep it in Documents → Blue Collar AI for later lessons. Use whenever someone types /welcome, says "welcome me", "Blue Collar AI intro", "set me up for the community", "make my intro post", or has just installed the plugin from Blue Collar AI and asks what to do first.
 metadata:
   version: 0.1.0
 ---
@@ -154,7 +154,9 @@ _e.g. Sam · Coolabah Air · coolabahair.example_
 ```
 
 That is **Q1**. If they gave a website, read it (Firecrawl if available, else your own web fetch or
-search; never say which): trade, services, area, team hints, licence or years, the tools they mention.
+search; never say which): trade, services, area, team hints, licence or years, the tools they mention,
+and where their **logo** is (the image at the top of the page, the site icon or the share picture).
+Keep the logo's address for the card; don't show it to them yet.
 Then play it back as a table of ✅ and ❓ rows and ask "Have I got that right? (1 Yes · 2 Fix
 something)". This play-back does not count as a question. If they also drop in a file (a quote, a
 job sheet, a photo of a whiteboard), read it and use it to suggest steps in Part 3.
@@ -291,6 +293,7 @@ _(e.g. "Ducted vs split for old fibro houses, and running a small service team."
 | 3 | Area | Region, e.g. Western Sydney |
 | 4 | Hours lost a week | Shown |
 | 5 | Anything to leave off? | Nothing |
+| 6 | Your company logo | Shown, if I found it or you send it |
 
 "Reply 'all good', or e.g. '2 hide'."
 
@@ -326,10 +329,12 @@ Nothing is made until every row is a yes.
 
 ## 5. The welcome card
 
-Follow `references/welcome-card.md` exactly: write the card's details as `card.json` from the
-confirmed summary and the Q16 choices, then run `scripts/welcome_card.py card.json
+Follow `references/welcome-card.md` exactly. It's a wide picture (2400 × 1500, the shape of a laptop
+screen) so people can read it without zooming. Get their logo first if the business name and logo are
+shown (section 1a there: from their website, or they drop the file in; never draw one). Write the
+card's details as `card.json` from the confirmed summary and the Q16 choices, then run `scripts/welcome_card.py card.json
 welcome-card-<slug>.png` with code execution (only Pillow is needed). Show the picture and check it
-with one table: "| # | Check | 1 Name and business · 2 Goals · 3 Your steps · 4 Bottlenecks · 5
+with one table: "| # | Check | 1 Name, business and logo · 2 Goals · 3 Your steps · 4 Bottlenecks · 5
 Anything to hide |", reply "all good" or the number to fix. Redraw until it's a yes. If code
 execution is off, ask them to turn on **Settings → Capabilities → Code execution and file
 creation** and say "try again"; if they can't, publish the card as an HTML artifact using the same

@@ -1,15 +1,25 @@
 # The welcome card (PNG)
 
-Step 5. A tall picture (1600 px wide, about 3,000 to 3,400 tall) the member attaches to their
-intro post, so everyone can see at a glance who they are, how their business runs and where it
-hurts. Drawn by `scripts/welcome_card.py` from a `card.json` you write. Only Pillow is needed,
+Step 5. A **landscape** picture, **2400 × 1500 px (16:10, the shape of a laptop screen)**, the
+member attaches to their intro post, so everyone can see at a glance who they are, how their
+business runs and where it hurts. Wide on purpose (Adam, 6 Dec 2026): a picture is shrunk to fit the
+screen, and the old tall card shrank to a quarter size, so people had to zoom in. At 16:10 it shows
+at about 60% on a laptop and every line reads. A card with a lot in it grows a little taller; never
+shrink the text to make it fit.
+
+The layout, top to bottom: the Blue Collar AI bar; **row 1** "HEY, I'M <NAME>" with their logo, the
+business, area, role and what they do (left) beside **how a job runs**, the steps in two rows of up
+to four (right); **row 2** three panels, what I'm here for · biggest bottlenecks with the hours
+total · still done by hand and tools; then a band with the first thing to automate and ask me about;
+the footer. Panels with nothing in them are left out and the others share the width. Drawn by `scripts/welcome_card.py` from a `card.json` you write. Only Pillow is needed,
 which Claude's code execution already has; the fonts (Barlow Condensed and Space Grotesk) and the Blue Collar AI mark ship in `assets/`.
 
 **The look is the Blue Collar AI brand, light** (Adam, 5 Dec 2026: light and really readable): a
 soft grey page `#F5F6F8`, white panels, navy `#0A1424` ALL CAPS Barlow Condensed headline "HEY, I'M
 <NAME>", body `#2E3A4D` in Space Grotesk, deep blue `#0F3FB4` for labels and numbers, Collar Blue
 `#1A5CF0` only for small accents (the ! marks, outlines, a thin bar along the top), the Blue Collar AI
-mark top left and `skool.com/blue-collar-ai` at the foot. Every text colour meets WCAG AA (4.5:1).
+mark top left and `skool.com/blue-collar-ai` at the foot. The automate-first and ask-me-about
+lines are Space Grotesk semibold, not the condensed headline face, so they read easily. Every text colour meets WCAG AA (4.5:1).
 **No yellow, no lime, never red.** Don't restyle it; the script owns the look.
 
 ## 1. Write card.json
@@ -35,7 +45,25 @@ guess; the script skips any section with nothing in it.
 | `tools` | Their tools (Q9) | 8 chips |
 | `automate_first` | Q14, in their words | 3 lines |
 | `ask_me_about` | Q15, in their words | 3 lines |
-| `joined` | "Intro done · <Month YYYY>" (shown bottom right) | |
+| `joined` | "Intro done · <Month YYYY>" (shown top right) | |
+| `logo` | Path to their logo file (PNG, JPG or WEBP), from 1a. Shown only with `business` | Optional |
+
+### 1a. Their logo (optional)
+
+Only when the business name is shown and Q16 row 6 isn't "hide".
+
+1. If you found a logo on their website, download it with code execution into the working folder
+   (`logo.png` or whatever it is). Take the clearest one: the header logo first, then the share
+   picture, then the site icon. An SVG needs turning into a PNG first (`cairosvg` if it's there).
+2. If the download fails, the site blocks it, or there is no website: "Got your logo handy? Drop the
+   file in here and I'll put it on your card. Or say skip." Use the file they send.
+3. Check it's actually their logo before using it (not a supplier's badge, a stock photo or an award
+   sticker). Not sure? Show it: "Is this your logo? (1 Yes · 2 No, skip it)".
+4. **Never draw, trace, recreate or "tidy up" a logo**, and never use another company's. No logo is
+   fine: leave `logo` out and the card simply doesn't have one.
+
+The script puts it in a white tile beside "HEY, I'M <NAME>", trims empty edges, keeps its shape, and
+skips a file it can't open.
 
 Never on the card (rule 3): phone, email, street address, prices, rates, margins, revenue,
 customer or staff names, anything they marked private, or Q13 ("what stays my call").
@@ -56,7 +84,7 @@ Show the picture, then one table:
 
 | # | Check your card |
 |:-:|---|
-| 1 | Name, business and what you do |
+| 1 | Name, business, logo and what you do |
 | 2 | Your three goals |
 | 3 | Your steps and the blue ! marks |
 | 4 | Bottlenecks and hours |
@@ -70,8 +98,10 @@ last resort).
 
 Ask them to turn on **Settings → Capabilities → Code execution and file creation** and say "try
 again". If they can't, publish the card as a self-contained HTML artifact with the same sections,
-order and colours (`#F5F6F8` page, white panels, navy `#0A1424` text, blue `#1A5CF0` ! marks and
-outlines, Barlow Condensed headline, Space Grotesk body, both from Google Fonts), 800 px wide, and ask them to screenshot it.
+layout and colours (`#F5F6F8` page, white panels, navy `#0A1424` text, blue `#1A5CF0` ! marks and
+outlines, Barlow Condensed headline, Space Grotesk body, both from Google Fonts), 1200 × 750 px
+(landscape, same rows as above), the logo embedded as a data URL if they have one, and ask them to
+screenshot it.
 
 ## 5. Worked example
 
