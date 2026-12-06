@@ -13,7 +13,7 @@ a job runs**, the steps in two rows of up to four (right); **row 2** on the same
 bottlenecks** under the name, led by the hours total as one big number, then **what I'm here for**
 with the first thing to automate and ask me about below it in a blue-edged box, then **still done by
 hand** and **tools**. Panels with nothing in them are left out and the others share the width. Drawn by `scripts/welcome_card.py` from a `card.json` you write. Only Pillow is needed,
-which Claude's code execution already has; the fonts (Barlow Condensed and Space Grotesk) and the Blue Collar AI mark ship in `assets/`.
+which Claude's code execution already has; the fonts (Barlow Condensed and Space Grotesk) and the Blue Collar AI mark ship in `assets/`. The card uses the navy-tile mark (`blue-collar-ai-mark-navy.png`), the design system's default on light backgrounds.
 
 **The look is the Blue Collar AI brand, light** (Adam, 5 Dec 2026: light and really readable): a
 soft grey page `#F5F6F8`, white panels, navy `#0A1424` text. Barlow Condensed only for capitals: the

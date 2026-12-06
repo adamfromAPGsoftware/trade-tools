@@ -99,13 +99,15 @@ def font(weight, size, text_face=False):
 
 
 def brand_mark(base, x, y, s):
-    """The Blue Collar AI mark (the blue app icon), s px square, from ../assets."""
-    for d in (HERE.parent / "assets", Path("assets"), Path(".")):
-        p = d / "blue-collar-ai-mark.png"
-        if p.exists():
-            base.alpha_composite(Image.open(p).convert("RGBA").resize((s, s), Image.LANCZOS), (int(x), int(y)))
-            return
-    ImageDraw.Draw(base).rounded_rectangle((x, y, x + s, y + s), radius=s // 4, fill=BLUE + (255,))
+    """The Blue Collar AI mark, s px square, from ../assets: the navy tile with the blue collar,
+    the design system's default on light backgrounds (the all-blue tile is the fallback)."""
+    for name in ("blue-collar-ai-mark-navy.png", "blue-collar-ai-mark.png"):
+        for d in (HERE.parent / "assets", Path("assets"), Path(".")):
+            p = d / name
+            if p.exists():
+                base.alpha_composite(Image.open(p).convert("RGBA").resize((s, s), Image.LANCZOS), (int(x), int(y)))
+                return
+    ImageDraw.Draw(base).rounded_rectangle((x, y, x + s, y + s), radius=s // 4, fill=WHITE + (255,))
 
 
 def hazard(img, y, h, w, pitch, a, b):
