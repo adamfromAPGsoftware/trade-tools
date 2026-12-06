@@ -7,19 +7,25 @@ screen, and the old tall card shrank to a quarter size, so people had to zoom in
 at about 60% on a laptop and every line reads. A card with a lot in it grows a little taller; never
 shrink the text to make it fit.
 
-The layout, top to bottom: the Blue Collar AI bar; **row 1** "HEY, I'M <NAME>" with their logo, the
-business, area, role and what they do (left) beside **how a job runs**, the steps in two rows of up
-to four (right); **row 2** three panels, what I'm here for · biggest bottlenecks with the hours
-total · still done by hand and tools; then a band with the first thing to automate and ask me about;
-the footer. Panels with nothing in them are left out and the others share the width. Drawn by `scripts/welcome_card.py` from a `card.json` you write. Only Pillow is needed,
+The layout, on one grid: the Blue Collar AI bar with the community address; **row 1** "HEY, I'M
+<NAME>" with their logo, the business, trade, area, role and what they do (left, 760 px) beside **how
+a job runs**, the steps in two rows of up to four (right); **row 2** on the same split: **biggest
+bottlenecks** under the name, led by the hours total as one big number, then **what I'm here for**
+with the first thing to automate and ask me about below it in a blue-edged box, then **still done by
+hand** and **tools**. Panels with nothing in them are left out and the others share the width. Drawn by `scripts/welcome_card.py` from a `card.json` you write. Only Pillow is needed,
 which Claude's code execution already has; the fonts (Barlow Condensed and Space Grotesk) and the Blue Collar AI mark ship in `assets/`.
 
 **The look is the Blue Collar AI brand, light** (Adam, 5 Dec 2026: light and really readable): a
-soft grey page `#F5F6F8`, white panels, navy `#0A1424` ALL CAPS Barlow Condensed headline "HEY, I'M
-<NAME>", body `#2E3A4D` in Space Grotesk, deep blue `#0F3FB4` for labels and numbers, Collar Blue
-`#1A5CF0` only for small accents (the ! marks, outlines, a thin bar along the top), the Blue Collar AI
-mark top left and `skool.com/blue-collar-ai` at the foot. The automate-first and ask-me-about
-lines are Space Grotesk semibold, not the condensed headline face, so they read easily. Every text colour meets WCAG AA (4.5:1).
+soft grey page `#F5F6F8`, white panels, navy `#0A1424` text. Barlow Condensed only for capitals: the
+"HEY, I'M <NAME>" headline and the big numbers. Everything in sentence case is Space Grotesk, body
+`#2E3A4D`. Collar Blue `#1A5CF0` is the one blue: labels, numbers, the role tag, the "Slow step" tags,
+the thin bar along the top (5.5:1 on white). Square-cornered tags and chips, as the design system's
+Chip says, never pills.
+
+**Sizes** (checked by an independent design review, 6 Dec 2026, against the Blue Collar AI design
+system): on a laptop the card shows at about 60%, so nothing a member reads is under 26 px on the
+canvas (about 16 px on screen), labels 24 to 25 px. Slow steps get one "Slow step" tag, not a blue box,
+so the eye goes to the name, the trade and the hours first. Every text colour meets WCAG AA (4.5:1).
 **No yellow, no lime, never red.** Don't restyle it; the script owns the look.
 
 ## 1. Write card.json
@@ -38,7 +44,7 @@ guess; the script skips any section with nothing in it.
 | `what_i_do` | One or two sentences | 3 lines on the card |
 | `goals` | Their three 90-day goals (Q6), short | 3 items, ~60 characters each |
 | `steps_title` | "How a job runs at [Business]"; builder track: "How I work with clients" | |
-| `steps` | 3 to 8 items: `step`, `who`, `tool`, and `pain` (a few words) on the bottleneck steps only. Any step with `pain` gets a blue outline and a blue ! | `step` ~28 characters |
+| `steps` | 3 to 8 items: `step`, `who`, `tool`, and `pain` (a few words) on the bottleneck steps only. Any step with `pain` gets a "Slow step" tag | `step` ~28 characters |
 | `bottlenecks` | Top three (Q12): `what`, `hours` (number a week, or leave out), `why` (one line) | 3 items |
 | `hours_lost_total` | Sum of the hours they gave on bottleneck steps, only if they gave hours and Q16 row 4 is shown | Optional |
 | `manual` | Jobs still done by hand (Q11), short labels | 6 chips |
@@ -86,7 +92,7 @@ Show the picture, then one table:
 |:-:|---|
 | 1 | Name, business, logo and what you do |
 | 2 | Your three goals |
-| 3 | Your steps and the blue ! marks |
+| 3 | Your steps and which ones are slow |
 | 4 | Bottlenecks and hours |
 | 5 | Anything to hide or reword |
 
@@ -98,8 +104,8 @@ last resort).
 
 Ask them to turn on **Settings → Capabilities → Code execution and file creation** and say "try
 again". If they can't, publish the card as a self-contained HTML artifact with the same sections,
-layout and colours (`#F5F6F8` page, white panels, navy `#0A1424` text, blue `#1A5CF0` ! marks and
-outlines, Barlow Condensed headline, Space Grotesk body, both from Google Fonts), 1200 × 750 px
+layout and colours (`#F5F6F8` page, white panels, navy `#0A1424` text, blue `#1A5CF0` labels and
+"Slow step" tags, Barlow Condensed headline, Space Grotesk body, both from Google Fonts), 1200 × 750 px
 (landscape, same rows as above), the logo embedded as a data URL if they have one, and ask them to
 screenshot it.
 

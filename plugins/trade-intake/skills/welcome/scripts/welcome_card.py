@@ -14,11 +14,12 @@ fields are described in references/welcome-card.md.
 Missing optional fields are left off the card, never made up.
 
 Look: the Blue Collar AI brand, light (Adam, 5 Dec 2026: "a light background ... really
-readable"). Soft grey page #F5F6F8, white panels, navy ink #0A1424 for text, Collar Blue #1A5CF0
-only for small accents (the ! marks, outlines, a thin bar along the top) and Deep Blue #0F3FB4
-for labels and numbers. Every text colour meets WCAG AA (4.5:1) on the colour it sits on; body
-text is 10:1 or better. Barlow Condensed ALL CAPS headlines, Space Grotesk for the rest. No yellow,
-no lime, no red.
+readable"). Soft grey page #F5F6F8, white panels, navy ink #0A1424 for text, and Collar Blue
+#1A5CF0 as the one blue (labels, numbers, tags, the top bar), as the design system says. Every text
+colour meets WCAG AA (4.5:1); body text is 10:1 or better. Barlow Condensed only for capitals (the
+headline, big numbers); Space Grotesk for everything in sentence case. Nothing a member reads is
+under 26 px (about 16 px on a laptop). Square-cornered tags and chips. No yellow, no lime, no red.
+Sizes and layout follow an independent design review against the design system (6 Dec 2026).
 """
 import json
 import sys
@@ -38,9 +39,10 @@ BG = (245, 246, 248)       # page #F5F6F8
 SURFACE = (255, 255, 255)  # white panels
 SURFACE_2 = (247, 248, 250) # step boxes inside a panel #F7F8FA
 BORDER = (213, 219, 228)   # #D5DBE4, hairlines
-TINT = (238, 243, 253)     # #EEF3FD, behind the callout
+TINT = (238, 243, 253)     # #EEF3FD, behind the callout and the chips
+EDGE = (185, 195, 211)     # #B9C3D3, the edge of a step box
 BLUE = (26, 92, 240)       # Collar Blue #1A5CF0: ! marks, outlines, the top bar (5.1:1 on the page)
-SKY = (15, 63, 180)        # Deep Blue #0F3FB4: labels and numbers (8:1 on white)
+SKY = (26, 92, 240)        # blue text is Collar Blue #1A5CF0, as the design system says (5.5:1 on white, 5.1:1 on the page)
 WHITE = (10, 20, 36)       # the text colour: Navy Ink #0A1424 (18:1 on white)
 ON_BLUE = (255, 255, 255)  # text on a Collar Blue fill (5.5:1)
 BODY = (46, 58, 77)        # #2E3A4D body text (11:1 on white)
@@ -68,11 +70,16 @@ def _face(weight, size):
     return "SpaceGrotesk-VF.ttf"
 
 
-def font(weight, size):
-    key = (weight, size)
+def sg(weight, size):
+    """Space Grotesk at any size: for sentence-case text, which never goes in the condensed face."""
+    return font(weight, size, text_face=True)
+
+
+def font(weight, size, text_face=False):
+    key = (weight, size, text_face)
     if key in _cache:
         return _cache[key]
-    name = _face(weight, size)
+    name = "SpaceGrotesk-VF.ttf" if text_face else _face(weight, size)
     for d in FONT_DIR:
         if (d / name).exists():
             f = ImageFont.truetype(str(d / name), size)
@@ -117,8 +124,9 @@ def line_h(f):
 
 
 class Card:
-    """One landscape canvas. Row 1: who they are (left) and how a job runs (right). Row 2: goals,
-    bottlenecks, and by-hand plus tools. Then the automate-first band and the footer."""
+    """One landscape canvas on the design system's grid. Row 1: who they are (left, 760 wide) and
+    how a job runs (right). Row 2 on the same split: biggest bottlenecks under the name, then what
+    they're here for with the first thing to automate, then by hand and tools."""
 
     def __init__(self):
         self.base = Image.new("RGBA", (W, 4000), BG + (255,))
@@ -150,40 +158,53 @@ class Card:
                 cur = w
         if cur:
             lines.append(cur)
+        # no single word left alone on the last line: pull one down from the line above
+        if len(lines) > 1 and " " not in lines[-1]:
+            prev = lines[-2].split()
+            if len(prev) > 2 and self.tw(prev[-1] + " " + lines[-1], f) <= width:
+                lines[-2], lines[-1] = " ".join(prev[:-1]), prev[-1] + " " + lines[-1]
         return lines or [""]
 
-    def para(self, x, y, s, f, width, fill=BODY, max_lines=None):
-        lines = self.wrap(s, f, width)
-        if max_lines and len(lines) > max_lines:
-            lines = lines[:max_lines]
-            lines[-1] = lines[-1].rstrip(".,;") + "…"
-        for i, ln in enumerate(lines):
-            self.text(x, y + i * line_h(f), ln, f, fill)
-        return y + len(lines) * line_h(f)
+    def lines(self, s, f, width, max_lines=None):
+        out = self.wrap(s, f, width)
+        if max_lines and len(out) > max_lines:
+            out = out[:max_lines]
+            out[-1] = out[-1].rstrip(".,;") + "…"
+        return out
 
-    def pill(self, x, y, s, f, fg, bg=None, border=None, padx=22, track=0, padv=10):
+    def para(self, x, y, s, f, width, fill=BODY, max_lines=None):
+        out = self.lines(s, f, width, max_lines)
+        for i, ln in enumerate(out):
+            self.text(x, y + i * line_h(f), ln, f, fill)
+        return y + len(out) * line_h(f)
+
+    def tag(self, x, y, s, f, fg, bg=None, border=None, padx=16, padv=8, track=0):
+        """A box with 7 px corners (the design system's chips are square-cornered, never pills)."""
         w = self.tw(s, f, track) + 2 * padx
         h = line_h(f) + 2 * padv
-        self.d.rounded_rectangle((x, y, x + w, y + h), radius=h // 2, fill=bg, outline=border, width=2)
+        self.d.rounded_rectangle((x, y, x + w, y + h), radius=7, fill=bg, outline=border, width=2 if border else 0)
         self.text(x + padx, y + padv, s, f, fg, track)
         return x + w, y + h
 
-    def pills(self, x, y, items, f, width, **kw):
-        cx, cy, row_h = x, y, line_h(f) + 16
+    def chips(self, x, y, items, width):
+        f = sg(500, 27)
+        cx, cy = x, y
+        h = line_h(f) + 20
         for s in items:
             w = self.tw(s, f) + 36
             if cx + w > x + width and cx > x:
-                cx, cy = x, cy + row_h + 10
-            cx, _ = self.pill(cx, cy, s, f, padx=18, padv=8, **kw)
-            cx += 10
-        return cy + row_h
+                cx, cy = x, cy + h + 10
+            self.tag(cx, cy, s, f, WHITE, bg=TINT, padx=18, padv=10)
+            cx += w + 10
+        return cy + h
 
     def label(self, x, y, s):
-        """Deep Blue ALL CAPS section label with a Collar Blue bar on the left."""
-        f = font(700, 24)
-        self.d.rectangle((x, y + 2, x + 5, y + 28), fill=BLUE)
-        self.text(x + 20, y, s.upper(), f, SKY, track=3)
-        return y + 52
+        """Section label: Collar Blue capitals, lightly tracked."""
+        self.text(x, y, s.upper(), sg(700, 25), SKY, track=1.5)
+        return y + 50
+
+    def square(self, x, y):
+        self.d.rectangle((x, y, x + 12, y + 12), fill=BLUE)
 
     def box(self, x, top, w, bottom, fill=SURFACE, outline=BORDER):
         self.bd.rounded_rectangle((x, top, x + w, bottom), radius=16, fill=fill, outline=outline, width=2)
@@ -192,13 +213,12 @@ class Card:
     def topbar(self, c):
         y, s = 44, 72
         brand_mark(self.base, PAD, y, s)
-        self.text(PAD + s + 22, y + 8, "BLUE COLLAR AI", font(900, 38), WHITE, track=2)
-        self.text(PAD + s + 22, y + 50, "Member intro", font(400, 22), BODY)
+        self.text(PAD + s + 22, y + 6, "BLUE COLLAR AI", font(900, 38), WHITE, track=2)
+        self.text(PAD + s + 22, y + 48, "Member intro · skool.com/blue-collar-ai", sg(400, 26), BODY)
         if c.get("joined"):
-            f = font(700, 22)
-            t = c["joined"].upper()
-            w = self.tw(t, f, 2) + 44
-            self.pill(W - PAD - w, y + 18, t, f, SKY, border=SKY, track=2)
+            f = sg(600, 24)
+            w = self.tw(c["joined"], f) + 32
+            self.tag(W - PAD - w, y + 16, c["joined"], f, SKY, border=BLUE)
         return y + s + 30
 
     def logo(self, c, right, y):
@@ -230,21 +250,20 @@ class Card:
         while self.tw(head, fh) > width - (lw + 28 if lw else 0) and fh.size > 60:
             fh = font(900, fh.size - 6)
         self.text(x - 4, y - 14, head, fh, WHITE)
-        y += line_h(fh) - 24
-        self.d.rectangle((x, y, x + 150, y + 10), fill=BLUE)
-        y += 34
+        y += line_h(fh) - 6
         if lw:  # keep the text below the logo tile
-            y = max(y, top + 134 + 24)
-        biz = " · ".join(v for v in [c.get("business"), c.get("trade")] if v)
-        if biz:
-            y = self.para(x, y, biz, font(500, 36), width, WHITE, max_lines=2)
+            y = max(y, top + 134 + 22)
+        if c.get("business"):
+            y = self.para(x, y, c["business"], sg(700, 40), width, WHITE, max_lines=2)
+        if c.get("trade"):
+            y = self.para(x, y + 2, c["trade"], sg(500, 34), width, BODY, max_lines=2)
         meta = " · ".join(v for v in [c.get("area"), c.get("team")] if v)
         if meta:
-            y = self.para(x, y + 4, meta, font(400, 28), width, BODY, max_lines=2)
+            y = self.para(x, y + 6, meta, sg(400, 28), width, BODY, max_lines=2)
         if c.get("role"):
-            _, y = self.pill(x, y + 18, c["role"].upper(), font(700, 23), ON_BLUE, bg=BLUE, track=2)
+            _, y = self.tag(x, y + 18, c["role"], sg(600, 26), ON_BLUE, bg=BLUE, padx=18, padv=10)
         if c.get("what_i_do"):
-            y = self.para(x, y + 18, c["what_i_do"], font(400, 27), width, BODY, max_lines=3)
+            y = self.para(x, y + 18, c["what_i_do"], sg(400, 27), width, BODY, max_lines=3)
         return y + 10
 
     def sop(self, c, x0, top, width):
@@ -254,151 +273,166 @@ class Card:
         y = self.label(x0 + IN, top + 34, c.get("steps_title", "How my business runs"))
         n = len(steps)
         per = (n + 1) // 2 if n > 4 else n
-        ag, bh, rg = 44, 150, 52
+        ag, rg = 44, 52
         bw = (width - 2 * IN - ag * (per - 1)) / per
-        rows = [steps[i:i + per] for i in range(0, n, per)]
+        ft, fw, fn = sg(700, 27), sg(400, 26), sg(700, 22)
+        tl = [self.lines(s["step"], ft, bw - 40, 2) for s in steps]
+        wl = [self.who_tool(s, fw, bw - 40) for s in steps]
+        bh = 54 + max(len(a) for a in tl) * line_h(ft) + 6 + max(len(b) for b in wl) * line_h(fw) + 22
+        rows = [list(range(i, min(i + per, n))) for i in range(0, n, per)]
         for ri, row in enumerate(rows):
             ry = y + ri * (bh + rg)
-            for i, s in enumerate(row):
-                idx = ri * per + i
+            for i, idx in enumerate(row):
+                s = steps[idx]
                 x = x0 + IN + i * (bw + ag)
-                hot = bool(s.get("pain"))
-                self.d.rounded_rectangle((x, ry, x + bw, ry + bh), radius=12, fill=SURFACE_2,
-                                         outline=BLUE if hot else BORDER, width=3 if hot else 2)
-                self.text(x + 20, ry + 16, f"{idx + 1:02d}", font(700, 24), SKY if hot else FAINT, track=2)
-                ty = self.para(x + 20, ry + 50, s["step"], font(700, 30), bw - 40, WHITE, max_lines=2)
-                who = " · ".join(v for v in [s.get("who"), s.get("tool")] if v)
-                if who:
-                    self.para(x + 20, ty + 4, who, font(400, 23), bw - 40, BODY, max_lines=2)
-                if hot:
-                    cx, cy = x + bw - 34, ry + 32
-                    self.d.ellipse((cx - 17, cy - 17, cx + 17, cy + 17), fill=BLUE)
-                    fb = font(900, 26)
-                    self.text(cx - self.tw("!", fb) / 2, cy - 17, "!", fb, ON_BLUE)
+                self.d.rounded_rectangle((x, ry, x + bw, ry + bh), radius=12, fill=SURFACE, outline=EDGE, width=2)
+                self.text(x + 20, ry + 16, f"{idx + 1:02d}", fn, FAINT, track=2)
+                if s.get("pain"):  # one plain mark on a slow step, not a blue box
+                    fp = sg(700, 22)
+                    pw = self.tw("Slow step", fp) + 28
+                    self.tag(x + bw - 12 - pw, ry + 12, "Slow step", fp, ON_BLUE, bg=BLUE, padx=14, padv=5)
+                ty = ry + 54
+                for j, ln in enumerate(tl[idx]):
+                    self.text(x + 20, ty + j * line_h(ft), ln, ft, WHITE)
+                ty += len(tl[idx]) * line_h(ft) + 6
+                for j, ln in enumerate(wl[idx]):
+                    self.text(x + 20, ty + j * line_h(fw), ln, fw, BODY)
                 if i < len(row) - 1:
-                    ax, ay = x + bw + 8, ry + bh / 2
-                    self.d.line((ax, ay, ax + ag - 18, ay), fill=FAINT, width=3)
-                    self.d.polygon([(ax + ag - 12, ay), (ax + ag - 24, ay - 9), (ax + ag - 24, ay + 9)], fill=FAINT)
+                    ax, ay = x + bw + 6, ry + bh / 2
+                    self.d.line((ax, ay, ax + ag - 22, ay), fill=FAINT, width=3)
+                    self.d.polygon([(ax + ag - 12, ay), (ax + ag - 26, ay - 10), (ax + ag - 26, ay + 10)], fill=FAINT)
             if ri < len(rows) - 1:
                 lx = x0 + IN + (len(row) - 1) * (bw + ag) + bw / 2
                 fx = x0 + IN + bw / 2
-                y1, y2 = ry + bh + 8, ry + bh + rg - 4
+                y1, y2 = ry + bh + 10, ry + bh + rg - 4
                 mid = (y1 + y2) / 2
-                for seg in ((lx, y1, lx, mid), (fx, mid, lx, mid), (fx, mid, fx, y2 - 12)):
+                for seg in ((lx, y1, lx, mid), (fx, mid, lx, mid), (fx, mid, fx, y2 - 14)):
                     self.d.line(seg, fill=FAINT, width=3)
-                self.d.polygon([(fx, y2 - 2), (fx - 9, y2 - 14), (fx + 9, y2 - 14)], fill=FAINT)
-        y += len(rows) * bh + (len(rows) - 1) * rg + 24
-        self.d.ellipse((x0 + IN, y + 2, x0 + IN + 28, y + 30), fill=BLUE)
-        self.text(x0 + IN + 9, y + 1, "!", font(900, 22), ON_BLUE)
-        self.text(x0 + IN + 42, y + 1, "Where it slows down or still runs by hand", font(400, 24), BODY)
-        y += 66
+                self.d.polygon([(fx, y2), (fx - 10, y2 - 16), (fx + 10, y2 - 16)], fill=FAINT)
+        y += len(rows) * bh + (len(rows) - 1) * rg + 32
         self.box(x0, top, width, y)
         return y
 
-    def goals(self, c, x, top, width):
-        y = self.label(x + IN, top + 34, "What I'm here for")
-        for i, g in enumerate(c.get("goals", [])[:3]):
-            self.text(x + IN, y - 6, f"0{i + 1}", font(900, 48), SKY)
-            y = self.para(x + IN + 76, y, g, font(500, 29), width - 2 * IN - 76, WHITE, max_lines=2) + 22
-        return y + 12
+    def who_tool(self, s, f, width):
+        both = " · ".join(v for v in [s.get("who"), s.get("tool")] if v)
+        if self.tw(both, f) <= width:
+            return [both]
+        out = []
+        for v in (s.get("who"), s.get("tool")):
+            if v:
+                out.append(self.lines(v, f, width, 1)[0])
+        return out[:2]
 
     def bottlenecks(self, c, x, top, width):
         y = self.label(x + IN, top + 34, "Biggest bottlenecks")
+        if c.get("hours_lost_total"):  # the one big number: what all this costs them a week
+            fb = font(900, 120)
+            num = str(c["hours_lost_total"])
+            self.text(x + IN - 2, y - 30, num, fb, SKY)
+            nx = x + IN + self.tw(num, fb) + 22
+            self.text(nx, y + 6, "HOURS A WEEK", sg(700, 26), WHITE, track=1.5)
+            self.para(nx, y + 44, "on work a computer could help with", sg(400, 26),
+                      x + width - IN - nx, BODY, max_lines=2)
+            y += 104
+            self.d.line((x + IN, y, x + width - IN, y), fill=BORDER, width=2)
+            y += 22
         fh = font(900, 42)
-        for b in c.get("bottlenecks", [])[:3]:
+        for i, b in enumerate(c.get("bottlenecks", [])[:3]):
             hrs = b.get("hours")
             hs = f"{hrs}h/wk" if hrs not in (None, "", "not given") else ""
             hw = self.tw(hs, fh) if hs else 0
-            self.d.rectangle((x + IN, y + 10, x + IN + 13, y + 23), fill=BLUE)
-            yb = self.para(x + IN + 34, y, b["what"], font(700, 31), width - 2 * IN - 54 - hw, WHITE, max_lines=2)
+            ft = sg(700, 32 if i == 0 else 29)
+            self.square(x + IN, y + 14)
+            yb = self.para(x + IN + 30, y, b["what"], ft, width - 2 * IN - 50 - hw, WHITE, max_lines=2)
             if hs:
                 self.text(x + width - IN - hw, y - 8, hs, fh, SKY)
             if b.get("why"):
-                yb = self.para(x + IN + 34, yb + 2, b["why"], font(400, 23), width - 2 * IN - 34, BODY, max_lines=2)
-            y = yb + 18
-        if c.get("hours_lost_total"):
-            self.d.line((x + IN, y, x + width - IN, y), fill=BORDER, width=2)
-            y += 20
-            big = f"{c['hours_lost_total']} HOURS"
-            fb = font(900, 50)
-            self.text(x + IN, y, big, fb, SKY)
-            self.para(x + IN + self.tw(big, fb) + 22, y + 14, "a week on work a computer could help with",
-                      font(400, 24), width - 2 * IN - self.tw(big, fb) - 22, BODY, max_lines=2)
-            y += line_h(fb)
-        return y + 20
+                yb = self.para(x + IN + 30, yb + 2, b["why"], sg(400, 26), width - 2 * IN - 30, BODY, max_lines=2)
+            y = yb + 16
+        return y + 12
 
-    def chips(self, c, x, top, width):
+    def goals(self, c, x, top, width):
+        y = self.label(x + IN, top + 34, "What I'm here for")
+        for g in c.get("goals", [])[:3]:
+            self.square(x + IN, y + 13)
+            y = self.para(x + IN + 30, y, g, sg(500, 28), width - 2 * IN - 30, WHITE, max_lines=2) + 18
+        return y + 16
+
+    def callout(self, c, x, top, width):
+        rows = [(lab, c[k]) for lab, k in (("First thing I want to automate", "automate_first"),
+                                            ("Ask me about", "ask_me_about")) if c.get(k)]
+        y = top + 28
+        for i, (lab, val) in enumerate(rows):
+            if i:
+                self.d.line((x + IN, y - 4, x + width - IN, y - 4), fill=BORDER, width=2)
+                y += 14
+            self.text(x + IN, y, lab.upper(), sg(700, 24), SKY, track=1.5)
+            # Space Grotesk semibold: plain and easy to read
+            y = self.para(x + IN, y + 36, val, sg(600, 28), width - 2 * IN, WHITE, max_lines=3) + 20
+        return y + 8
+
+    def tools(self, c, x, top, width):
         manual, tools = c.get("manual", [])[:6], c.get("tools", [])[:8]
-        f = font(500, 24)
         y = top
         if manual:
             y = self.label(x + IN, y + 34, "Still done by hand")
-            y = self.pills(x + IN, y, manual, f, width - 2 * IN, fg=WHITE, border=BORDER)
+            y = self.chips(x + IN, y, manual, width - 2 * IN)
         if tools:
-            y = self.label(x + IN, y + (24 if manual else 34), "Tools I use")
-            y = self.pills(x + IN, y, tools, f, width - 2 * IN, fg=BODY, border=BORDER)
-        return y + 34
-
-    def callout(self, c, top):
-        rows = [(lab, c[k]) for lab, k in (("First thing I want to automate", "automate_first"),
-                                            ("Ask me about", "ask_me_about")) if c.get(k)]
-        if not rows:
-            return top - GAP
-        gap = 60
-        cw = (INNER - 2 * IN - gap * (len(rows) - 1)) / len(rows)
-        ends = []
-        for i, (lab, val) in enumerate(rows):
-            x = PAD + IN + i * (cw + gap)
-            if i:
-                self.d.line((x - gap / 2, top + 30, x - gap / 2, top + 150), fill=BORDER, width=2)
-            self.text(x, top + 32, lab.upper(), font(700, 22), SKY, track=3)
-            # Space Grotesk semibold: plainer and easier to read than the condensed headline face
-            ends.append(self.para(x, top + 70, val, font(600, 30), cw, WHITE, max_lines=2))
-        bottom = max(ends) + 32
-        self.box(PAD, top, INNER, bottom, fill=TINT, outline=BLUE)
-        return bottom
-
-    def footer(self, y):
-        f = font(700, 22)
-        self.text(PAD, y, "BLUE COLLAR AI", f, WHITE, track=4)
-        x = PAD + self.tw("BLUE COLLAR AI", f, 4) + 14
-        self.d.rectangle((x, y + 9, x + 10, y + 19), fill=BLUE)
-        url = "skool.com/blue-collar-ai"
-        fu = font(400, 22)
-        self.text(W - PAD - self.tw(url, fu), y, url, fu, FAINT)
+            y = self.label(x + IN, y + (30 if manual else 34), "Tools I use")
+            y = self.chips(x + IN, y, tools, width - 2 * IN)
+        return y + 36
 
 
 def render(card, out):
     c = Card()
     top = c.topbar(card)
     has_steps = bool(card.get("steps"))
-    hero_w = LEFT if has_steps else INNER
-    y_hero = c.hero(card, PAD, top, hero_w)
-    y_sop = c.sop(card, PAD + LEFT + GAP, top, INNER - LEFT - GAP) if has_steps else top
-
-    # Row 2: only the panels that have something in them, sharing the width by weight.
-    panels = [(c.goals, 0.27, bool(card.get("goals"))),
-              (c.bottlenecks, 0.40, bool(card.get("bottlenecks"))),
-              (c.chips, 0.33, bool(card.get("manual") or card.get("tools")))]
-    panels = [(fn, wt) for fn, wt, on in panels if on]
+    rx, rw = PAD + LEFT + GAP, INNER - LEFT - GAP
+    y_hero = c.hero(card, PAD, top, LEFT if has_steps else INNER)
+    y_sop = c.sop(card, rx, top, rw) if has_steps else top
     y = max(y_hero, y_sop) + GAP
-    if panels:
-        avail = INNER - GAP * (len(panels) - 1)
-        total = sum(wt for _, wt in panels)
-        x, spans, bottom = PAD, [], y
-        for fn, wt in panels:
-            w = avail * wt / total
-            bottom = max(bottom, fn(card, x, y, w))
-            spans.append((x, w))
-            x += w + GAP
-        for x, w in spans:
-            c.box(x, y, w, bottom)
-        y = bottom + GAP
-    y = c.callout(card, y)
 
-    # At least 16:10, so it fills a laptop screen; the footer sits on the bottom edge.
-    h = max(MIN_H, y + 30 + 22 + 50)
-    c.footer(h - 50 - 22)
+    # Row 2, on row 1's split: bottlenecks under the name; goals (+ automate first) and tools on the right.
+    has_b = bool(card.get("bottlenecks") or card.get("hours_lost_total"))
+    has_g = bool(card.get("goals"))
+    has_c = bool(card.get("automate_first") or card.get("ask_me_about"))
+    has_t = bool(card.get("manual") or card.get("tools"))
+    cols = []  # (x, width, [(draw, fill, outline)])
+    left = [(c.bottlenecks, SURFACE, BORDER)] if has_b else []
+    mid = ([(c.goals, SURFACE, BORDER)] if has_g else []) + ([(c.callout, TINT, BLUE)] if has_c else [])
+    right = [(c.tools, SURFACE, BORDER)] if has_t else []
+    if left:
+        cols.append((PAD, LEFT, left))
+        rest_x, rest_w = rx, rw
+    else:
+        rest_x, rest_w = PAD, INNER
+    groups = [g for g in (mid, right) if g]
+    if groups:
+        gw = (rest_w - GAP * (len(groups) - 1)) / len(groups) if len(groups) > 1 else rest_w
+        if len(groups) == 2:
+            gw = (rest_w - GAP) * 0.507
+            cols.append((rest_x, gw, mid))
+            cols.append((rest_x + gw + GAP, rest_w - GAP - gw, right))
+        else:
+            cols.append((rest_x, gw, groups[0]))
+    bottom = y
+    drawn = []
+    for x, w, stack in cols:
+        cy = y
+        spans = []
+        for draw, fill, outline in stack:
+            end = draw(card, x, cy, w)
+            spans.append([cy, end, fill, outline])
+            cy = end + GAP
+        drawn.append((x, w, spans))
+        bottom = max(bottom, cy - GAP)
+    for x, w, spans in drawn:
+        spans[-1][1] = bottom  # the last panel in each column runs to the shared bottom edge
+        for top_, end, fill, outline in spans:
+            c.box(x, top_, w, end, fill=fill, outline=outline)
+
+    # At least 16:10, so it fills a laptop screen.
+    h = max(MIN_H, bottom + PAD)
     img = Image.alpha_composite(c.base, c.ov).crop((0, 0, W, h)).convert("RGB")
     img.save(out, "PNG", optimize=True)
     return img.size
