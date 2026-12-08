@@ -36,14 +36,14 @@ guess; the script skips any section with nothing in it.
 | Field | What goes in it | Limit |
 |---|---|---|
 | `name` | Name to show (Q16, first name by default) | Required |
-| `business` | Business name, unless they hid it | Optional |
+| `business` | Business name, unless they hid it. Role track: left out unless they chose to name the company | Optional |
 | `trade` | Trade in a few words | ~45 characters |
 | `area` | Region, never a street | Optional |
 | `team` | e.g. "Me + 3 techs + office 2 days a week" | Optional |
-| `role` | Their track in their words, e.g. "Tradie automating my own business" | ~45 characters |
+| `role` | Their track in their words, e.g. "Tradie automating my own business"; role track: role and kind of company, "Estimator at a commercial builder" | ~45 characters |
 | `what_i_do` | One or two sentences | 3 lines on the card |
 | `goals` | Their three 90-day goals (Q6), short | 3 items, ~60 characters each |
-| `steps_title` | "How a job runs at [Business]"; builder track: "How I work with clients" | |
+| `steps_title` | "How a job runs at [Business]"; builder track: "How I work with clients"; role track: "How estimating runs on my desk" (their part only, no Before me or After me) | |
 | `steps` | 3 to 8 items: `step`, `who`, `tool`, and `pain` (a few words) on the bottleneck steps only. Any step with `pain` gets a "Slow step" tag | `step` ~28 characters |
 | `bottlenecks` | Top three (Q12): `what`, `hours` (number a week, or leave out), `why` (one line) | 3 items |
 | `hours_lost_total` | Sum of the hours they gave on bottleneck steps, only if they gave hours and Q16 row 4 is shown | Optional |

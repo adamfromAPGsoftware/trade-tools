@@ -1,14 +1,19 @@
 # See it and confirm it: how their business runs
 
 Step 3. A high-level map, not a manual: 3 to 8 steps from the first enquiry to getting paid (or,
-on the builder track, from finding a client to getting paid). People spot a wrong or missing step
+on the builder track, from finding a client to getting paid; on the role track, their own part of
+the job, from when it lands with them to the handoff). People spot a wrong or missing step
 in a picture that they'd nod through in a list.
 
 ## 1. What to build
 
 One **self-contained HTML page**, shown as an artifact. No outside scripts, fonts or images.
 
-- **Title:** `How [Business] runs`, and under it: "Check each step. Tell me what's wrong or missing."
+- **Title:** `How [Business] runs` (role track: `How [estimating] runs on [Name]'s desk`), and under
+  it: "Check each step. Tell me what's wrong or missing."
+- **Role track handoffs:** a small grey card above step 1 ("Before me: tender docs from the
+  builder") and below the last step ("After me: won job to the PM"), dashed border, no number. They
+  show where the seat sits without mapping the whole company.
 - **One card per step, top to bottom**, numbered, with an arrow between cards. On each card: the
   step (bold), then who · using what. Phones read top to bottom, so there's no sideways drawing.
 - **Forks:** if a step splits ("site visit or plans?"), show the decision as a diamond-badge card

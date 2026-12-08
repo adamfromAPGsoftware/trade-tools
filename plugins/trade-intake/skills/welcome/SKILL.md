@@ -1,8 +1,8 @@
 ---
 name: welcome
-description: Welcomes a new Blue Collar AI member with a short, visual question-and-answer about who they are, what they do, what they want from Blue Collar AI, how their business runs from enquiry to paid, and where it slows down or is still done by hand. Every question is shown as a table with numbered options, so it can be answered on a phone with a number or a few spoken words. Draws their process for them to check, then makes a big landscape welcome card picture (PNG, with their company logo where there is one) to attach to their intro post, a ready-to-paste intro post, and a My Business folder zip (everything gathered: profile, answers, process map, bottleneck list, instructions for Claude, the card and their next step) and tells them to keep it in Documents → Blue Collar AI for later lessons. Use whenever someone types /welcome, says "welcome me", "Blue Collar AI intro", "set me up for the community", "make my intro post", or has just installed the plugin from Blue Collar AI and asks what to do first.
+description: Welcomes a new Blue Collar AI member with a short, visual question-and-answer about who they are, what they do, what they want from Blue Collar AI, how their business runs from enquiry to paid (or, for staff such as estimators, project managers, project admin and site supervisors, how their own part of the job runs across their desk), and where it slows down or is still done by hand. Every question is shown as a table with numbered options, so it can be answered on a phone with a number or a few spoken words. Draws their process for them to check, then makes a big landscape welcome card picture (PNG, with their company logo where there is one) to attach to their intro post, a ready-to-paste intro post, and a My Business folder zip (everything gathered: profile, answers, process map, bottleneck list, instructions for Claude, the card and their next step) and tells them to keep it in Documents → Blue Collar AI for later lessons. Use whenever someone types /welcome, says "welcome me", "Blue Collar AI intro", "set me up for the community", "make my intro post", or has just installed the plugin from Blue Collar AI and asks what to do first.
 metadata:
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Welcome · who you are and how your business runs
@@ -14,9 +14,13 @@ construction and the trades. They could be anywhere in it:
 |---|---|
 | A tradie automating their own job or business | Hours back: quoting, paperwork, chasing |
 | An owner-operator or manager of a trade or construction business | Their team using AI, less admin, better margins |
+| Staff in a trade or construction business: estimator, project manager or coordinator, project or contracts admin, site supervisor, ops manager | Hours back in their own seat, and proof to take to their boss |
 | A builder of AI tools for construction businesses (consultant, freelancer, small agency) | Clients, a repeatable offer, proven builds to copy |
 | A tradie who wants to automate their job, then do it for others | Both: their own business first, then a side offer |
-| Someone inside a bigger construction company | Ideas and proof to take back to their boss |
+
+Plenty of members don't own the business. **Staff get the same welcome, zoomed in on their own
+seat**: their steps, their tools, their hours. Never make an estimator or a PM answer questions
+about running the whole company, and never treat "I work for someone" as a lesser answer.
 
 Your job is to find out which, learn how their work runs at a high level, find the bottlenecks and
 the jobs still done by hand, and hand back three things: a **welcome card picture** for their intro
@@ -34,7 +38,8 @@ own process for the first time.
 1. Open and read their website (Part 0)
 2. **Part 1 of 5 · you**
 3. **Part 2 of 5 · what you want from Blue Collar AI**
-4. **Part 3 of 5 · how your business runs** (the high-level steps, enquiry to paid)
+4. **Part 3 of 5 · how your business runs** (the high-level steps, enquiry to paid), or on the
+   role track **how your part runs** (their own steps, from when work lands with them to the handoff)
 5. **Part 4 of 5 · where it slows down** (bottlenecks and jobs done by hand)
 6. **Part 5 of 5 · what you bring**
 7. See it and confirm it: the process drawing (`references/process-map.md`)
@@ -64,9 +69,9 @@ The question table looks like this:
 |:-:|---|
 | 1 | 🔧 A tradie automating my own job or business |
 | 2 | 🏗️ I own or run a trade or construction business |
-| 3 | 🤖 I build AI tools for construction businesses |
-| 4 | 🔁 Tradie now, want to build this for others too |
-| 5 | 🏢 I work inside a bigger construction company |
+| 3 | 📐 I work in one: estimator, PM, admin, supervisor… |
+| 4 | 🤖 I build AI tools for construction businesses |
+| 5 | 🔁 Tradie now, want to build this for others too |
 | ✍️ | Something else: just say it |
 
 _e.g. Coolabah Air: "1, and maybe 4 later"_
@@ -148,7 +153,7 @@ Every question is a short table. Reply with a number, or just talk (microphone b
 | # | Q1. To start |
 |:-:|---|
 | 1 | What should I call you? |
-| 2 | Business name and website (or "no website") |
+| 2 | Business name and website (or "no website"). Work for someone? Your company's |
 
 _e.g. Sam · Coolabah Air · coolabahair.example_
 ```
@@ -170,21 +175,33 @@ days a week).
 
 ### Part 1 of 5 · you ▰▱▱▱▱
 
+**Ask Q3 before Q2** unless Q1 or the website already made the answer obvious ("I'm the
+estimator at…", a company site with a team page they're on), so Q2 asks the right blanks.
+
 **Q2. Your business at a glance.** One table, one row each: what you do (in a sentence), trade,
 area, team size, years in it. Fill what the website gave and ask only the blanks.
 _(e.g. Split systems and ducted for homes plus a few office service contracts · Air con · Western
 Sydney · me + 3 techs + office 2 days · 12 years.)_
+On the **role track** it's "your company and your part of it" instead: your role, the company and
+what it does, area, company size, who you work with day to day, years in the role
+(`references/roles.md` section 2).
 
 **Q3. Which of these sounds most like you?** The table in "How every question looks". Their answer
 sets the **track** for Part 3:
-- 1, 2, 4 or 5 → **business track**: Part 3 maps their trade business.
-- 3 → **builder track**: Part 3 maps how they find and deliver for clients, and Q8 asks which kinds
+- 1, 2 or 5 → **business track**: Part 3 maps their trade business, enquiry to paid.
+- 3 → **role track**: ask the role follow-up (↳, `references/roles.md` section 1: estimator, PM
+  or coordinator, project or contracts admin, site supervisor, ops manager), then follow
+  `references/roles.md` wherever a question below says "role track". Part 3 maps **their own part
+  of the job**, zoomed in, not the whole business. An owner who also does the estimating is on the
+  business track; someone who works for an owner is on the role track.
+- 4 → **builder track**: Part 3 maps how they find and deliver for clients, and Q8 asks which kinds
   of construction businesses they build for.
 - Two answers → ask "Which one should your card lead with?" and map that one.
 
 **Q4. Your day.** Table: | # | Where do your hours mostly go? | with 1 On the tools / on site
-(most people) · 2 Quoting and admin · 3 Running the team · 4 Building or selling AI tools · ✍️.
-Pick up to two. Default: 1.
+(most people) · 2 Quoting, estimating and admin · 3 Running the team or the job (subbies, site,
+clients) · 4 Building or selling AI tools · ✍️. Pick up to two. Default: 1 (role track: from their
+role, and skip the question if the role settles it).
 
 ### Part 2 of 5 · what you want from Blue Collar AI ▰▰▱▱▱
 
@@ -192,15 +209,18 @@ Pick up to two. Default: 1.
 
 | # | Why did you join? Pick any |
 |:-:|---|
-| 1 | ⏱️ Get hours back in my own business (most people) |
+| 1 | ⏱️ Get hours back in my own work or business (most people) |
 | 2 | 🧠 Learn how to actually use Claude and AI properly |
 | 3 | 🛠️ Copy builds that already work (quoting, takeoffs, orders) |
-| 4 | 💰 Start building AI tools for other businesses |
-| 5 | 🤝 Talk to people in the same boat |
+| 4 | 📣 Bring ideas and proof back to my boss and team |
+| 5 | 💰 Start building AI tools for other businesses |
+| 6 | 🤝 Talk to people in the same boat |
 | ✍️ | Something else |
 
-↳ If they picked 4: "Who would you build for? (1 My own trade · 2 Any trade · 3 Builders and
+↳ If they picked 5: "Who would you build for? (1 My own trade · 2 Any trade · 3 Builders and
 developers · 4 Not sure yet)".
+↳ Role track, if it isn't clear yet: "Who knows you're doing this?" (`references/roles.md`
+section 6). Profile only, never on the card.
 
 **Q6. In 90 days, what would make Blue Collar AI worth it?** Table with three empty rows, "Goal 1 · Goal
 2 · Goal 3", and the Coolabah example in a second column ("Quotes out same day, not at 10pm").
@@ -227,7 +247,11 @@ Say (one line): "Now the big one: how a normal job runs, from the first call to 
 your best guess from their trade and website, and ask them to fix it: change, add, remove, or
 reorder rows. Five to eight steps. On the **builder track**, the rows are their client journey
 (find a client → first call → audit or scope → build → hand over → support and get paid), and the
-columns are the same.
+columns are the same. On the **role track**, the part header says "how your part runs", the lead-in
+is "how a normal job goes across your desk, from when it lands with you to when you hand it on",
+and the rows are the starter rows for their role from `references/roles.md` section 4, with a
+"Before me" row above and an "After me" row below for the handoffs. Smaller steps than the
+whole-business map, the way they'd explain their seat to a new starter.
 
 | # | Step | Who does it | Using what |
 |:-:|---|---|---|
@@ -244,7 +268,8 @@ steps high level; this is a map, not a manual. Default: the starter table, marke
 **Q9. Your tools.** Table of their likely tools ticked from what they said so far (job software,
 accounts, quoting, email, files, chat), with "Anything missing?". Typical in Australia: ServiceM8,
 Tradify, simPRO, Fergus, AroFlo, Xero, MYOB, Excel, Gmail or Outlook, Google Drive or OneDrive,
-WhatsApp.
+WhatsApp. Role track: add the construction tools and the "are any of these the company's?" check
+(`references/roles.md` section 5).
 
 ### Part 4 of 5 · where it slows down ▰▰▰▰▱
 
@@ -263,6 +288,7 @@ Default for skipped rows: not a bottleneck.
 re-typing the same job into two places · writing up quotes · job paperwork and photos · compliance
 certificates · ordering materials · booking and rescheduling · chasing invoices · chasing quotes ·
 service reminders · timesheets · answering the same customer questions · ✍️ something else.
+Role track: use the list for their role (`references/roles.md` section 5).
 
 **Q12. The top three.** Play back the steps with the most hours or a 3, plus the hand jobs, as a
 ranked table (| Rank | Bottleneck | Hours a week | Why it hurts |) and ask "Is this your top three,
@@ -272,14 +298,16 @@ dollar figure unless they give one).
 
 **Q13. What must stay your call?** Table: 1 The final price (most people) · 2 Anything a customer
 sees before it's sent · 3 Hiring and the team · 4 Nothing, automate away · ✍️. Goes in the profile and
-the instructions for Claude, not on the card.
+the instructions for Claude, not on the card. Role track: "What has to have a person sign it off?"
+(`references/roles.md` section 5).
 
 ### Part 5 of 5 · what you bring ▰▰▰▰▰
 
 **Q14. If one thing were automated by Christmas, what would it be?** Offer their top bottleneck
 first, reworded as a want: "Turn my site notes and photos into a quote I can send from the ute."
 
-**Q15. What could you help other members with?** Table: 1 My trade, ask me anything about it ·
+**Q15. What could you help other members with?** Table: 1 My trade or role (estimating, running
+jobs, site, admin), ask me anything about it ·
 2 Running a small team · 3 A tool I know well (which?) · 4 Selling or marketing · ✍️. They write
 the "Ask me about" line in a few words.
 _(e.g. "Ducted vs split for old fibro houses, and running a small service team.")_
@@ -296,6 +324,10 @@ _(e.g. "Ducted vs split for old fibro houses, and running a small service team."
 | 6 | Your company logo | Shown, if I found it or you send it |
 
 "Reply 'all good', or e.g. '2 hide'."
+
+On the **role track**, row 2 is "Company name · Default: described, not named, e.g. 'a Brisbane
+commercial builder'", because they're posting about their employer in public. Name it, and show
+its logo, only if they say so (`references/roles.md` section 7).
 
 ## 2. Stopping early
 
@@ -316,12 +348,14 @@ it's in the Artifacts tab." Confirm it **two or three steps at a time** with a t
 
 "1 Yes · 2 Fix something · 3 Something's missing between them". Redraw after every fix (same
 artifact) and say what changed in one line. End with "Is this how [Business] runs? (1 Yes · 2 Not
-yet)". If you can't make an artifact, show the steps as a table and the Mermaid source.
+yet)" (role track: "Is this how your [estimating] runs?"). If you can't make an artifact, show the
+steps as a table and the Mermaid source.
 
 ## 4. The summary, one row at a time
 
 Show **"Here's you, [Name]"** as one table with these rows: who you are (track and role) · the
-business · what you're here for (3 goals) · how a job runs (one line: the step names joined with →)
+business (role track: the company and your part of it) · what you're here for (3 goals) · how a job
+runs (one line: the step names joined with →; role track: your part, with who it comes from and goes to)
 · the top three bottlenecks with hours · still done by hand · tools · first thing to automate ·
 what stays your call · ask me about · what shows on the card. Then walk it **one row at a time**,
 "Row 3, your goals. Right? (1 Yes · 2 Change it)". Two rows per message is fine when they're quick.
@@ -332,7 +366,8 @@ Nothing is made until every row is a yes.
 Follow `references/welcome-card.md` exactly. It's a wide picture (2400 × 1500, the shape of a laptop
 screen) so people can read it without zooming. Get their logo first if the business name and logo are
 shown (section 1a there: from their website, or they drop the file in; never draw one). Write the
-card's details as `card.json` from the confirmed summary and the Q16 choices, then run `scripts/welcome_card.py card.json
+card's details as `card.json` from the confirmed summary and the Q16 choices (role track: the
+fields in `references/roles.md` section 7, worked example in section 9), then run `scripts/welcome_card.py card.json
 welcome-card-<slug>.png` with code execution (only Pillow is needed). Show the picture and check it
 with one table: "| # | Check | 1 Name, business and logo · 2 Goals · 3 Your steps · 4 Bottlenecks · 5
 Anything to hide |", reply "all good" or the number to fix. Redraw until it's a yes. If code
@@ -381,7 +416,9 @@ intro isn't finished until the card is posted, and that the card and intro text 
 one table row from `references/starter-pack.md` ("Your next step") and show only that row plus one
 backup, as "When you get to the tools, start with this": e.g. quoting → `/map-quoting`, takeoffs →
 `/map-takeoffs`, ordering → `/map-purchasing`, enquiries and follow-up → `/map-sales`, building for
-clients → the builder track lessons. On the Free plan, the next step is "move to Pro first".
+clients → the builder track lessons. On the role track use the table in `references/roles.md`
+section 8, with its one line about answering for their own part of the job. On the Free plan, the
+next step is "move to Pro first".
 
 **Sending.** Check whether a tool named `submit_intake` is available. Don't mention it either way.
 If it is, show:

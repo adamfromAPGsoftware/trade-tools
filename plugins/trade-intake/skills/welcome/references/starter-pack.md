@@ -14,6 +14,8 @@ Happy to help with: ducted vs split for old fibro houses, and running a small se
 ```
 
 Line 1 who and what · line 2 why they're here · line 3 the top bottleneck · line 4 ask me about.
+Role track line 1: "G'day all, I'm Jess, an estimator at a Brisbane commercial builder." (the
+company by kind, not by name, unless they chose to name it).
 Respect the Q16 choices (hidden business name means no business name here either).
 
 ## 2. The starter pack
@@ -27,7 +29,7 @@ it.
 ```
 My Business/
   README.md                    what's in here and what to do with it (template below)
-  profile.md                   the shared business profile Adam's tools and later lessons read
+  profile.md                   the shared business profile Adam's tools and later lessons read (role track: company, role, their part)
   welcome-profile.md               the full profile (template below); also the file for Adam
   answers.md                   every question asked and their answer, as tables, incl. parking list
   how-we-run.html              the confirmed process drawing
@@ -85,8 +87,12 @@ intake_version: 0.1.0
 status: complete              # complete | incomplete
 date: 2026-10-15
 name_shown: Sam
-track: business               # business | builder
+track: business               # business | role | builder
 role: Tradie automating my own business
+job_title: not given          # role track: Estimator, Project manager, Project admin, Site supervisor, Ops manager
+company_named: true           # role track default false: described, not named
+boss_knows: not asked         # role track: just me | boss knows | boss asked | not asked
+company_tools: not asked      # role track: tools the company owns and they can't change
 also: "Maybe build for other air con businesses later"
 business: Coolabah Air
 trade: Air conditioning installs and servicing
@@ -171,7 +177,8 @@ None.
 
 ## 4. Your next step
 
-Show the one row that matches their #1 bottleneck, plus one backup. All four intakes are in the same
+Show the one row that matches their #1 bottleneck, plus one backup. On the role track use the
+table in `roles.md` section 8 instead. All four intakes are in the same
 plugin they already installed.
 
 | If the #1 bottleneck is… | Next step |
