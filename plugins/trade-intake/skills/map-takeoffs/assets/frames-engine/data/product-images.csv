@@ -1,0 +1,16 @@
+type,code,name,image
+fixed,FG,Fixed,fixed.png
+awning,AW,Awning,awning.png
+awning_bank,AW FG AW,Awning bank,awning_bank.png
+casement,CW,Casement,casement.png
+casement_pair,CW CW,Casement pair,casement_pair.png
+casement_pair_over_fixed,CW CW over FG,Casement pair over fixed,casement_pair_over_fixed.png
+casement_over_fixed,CW over FG,Casement over fixed,casement_over_fixed.png
+sliding,SW,Sliding window,sliding.png
+sliding_over_fixed,SW over FG,Sliding over fixed,sliding_over_fixed.png
+double_hung,DH,Double hung,double_hung.png
+louvre,LV,Louvre,louvre.png
+hinged_door,D,Hinged door,hinged_door.png
+sliding_door,SD,Sliding door,sliding_door.png
+stacker_door,SD (3 panel),Stacker door,stacker_door.png
+bifold_door,BF,Bi-fold door,bifold_door.png

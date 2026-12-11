@@ -1,8 +1,8 @@
 ---
 name: map-takeoffs
-description: Interviews a trade business owner or estimator, in plain words, about how they do takeoffs (drawings in, counts and lengths out, into a costing). Reads their last two jobs (drawings plus their takeoff or costing) and any price list, maps the job end to end, walks both jobs as tests, sweeps the odd cases, draws their process for them to check step by step and confirms a summary point by point. Then makes one file for Adam, builds them their own takeoff skill from what it learned (a zip, tested once on their first job), walks them through adding it to Cowork, and sends the file to Adam only with their clear yes if a send tool exists, otherwise they download and share it. Use whenever someone types /map-takeoffs, says "takeoff setup", "start my takeoff questions", "build me a takeoff tool", "help me count off plans faster", or asks about automating measuring and counting from drawings.
+description: Interviews a trade business owner or estimator, in plain words, about how they do takeoffs (drawings in, counts and lengths out, into a costing). Reads their last two jobs (drawings plus their takeoff or costing) and any price list, maps the job end to end, walks both jobs as tests, sweeps the odd cases, draws their process for them to check step by step and confirms a summary point by point. Then makes one file for Adam, builds them their own takeoff skill from what it learned (a zip, tested once on their first job), walks them through adding it to Cowork, and sends the file to Adam only with their clear yes if a send tool exists, otherwise they download and share it. Use whenever someone types /map-takeoffs, says "takeoff setup", "start my takeoff questions", "build me a takeoff tool", "help me count off plans faster", or asks about automating measuring and counting from drawings. Window and door frame makers get a frames setup instead: it collects their product range, cut list, prices, pictures, rules and checklist into a setup pack, builds their own frames skill (takeoff, design and revisions, ending in a DXF, shop drawings and a cut list with the total cost) and tests it on their past jobs.
 metadata:
-  version: 0.4.0
+  version: 0.5.0
 ---
 
 # Takeoff intake · the takeoff questions
@@ -37,6 +37,11 @@ from one to the other.
 8. **Their own assistant.** Build their takeoff skill from the file, test it once on Job 1, zip it,
    and walk them through adding it to Cowork (`references/exported-skill.md`).
 9. **Send.** The file goes to Adam only with their yes.
+
+**Window and door frame makers** get a different middle: their own frames skill, built from their
+product range, cut list, prices, pictures, rules and checklist, and tested on their past jobs
+(`references/frames-setup.md`, the Module 2 set-up lessons 4 to 12). It starts after step 2 and
+comes back to step 16.
 
 Keep a **running step list** from Part 1 on: number, who, what, software, how long, waiting on,
 where it goes wrong. It becomes the drawing.
@@ -138,6 +143,21 @@ in the file? Adam needs them for price files." If no, write "supplier A", "suppl
 
 **Already done another intake in this chat?** Don't re-ask the business details; say "I've got your
 business from earlier" and start at Q2.
+
+**Window and door frame makers: the frames setup.** If their website, their files or their answer to
+Q1 shows they make **windows and doors** (aluminium, timber or uPVC frames, sashes, glazing), ask:
+
+```markdown
+**You make windows and doors, so there's a faster way.** Instead of the general questions, I can build you your own frames skill, the one Harbourline Frames uses in the Module 2 video: your products, your cut list, your prices, your pictures, tested on your own jobs. About an hour, in nine short lessons, and you can stop after any of them.
+
+1. Build my frames skill (most people)
+2. Just the general takeoff questions
+```
+
+On 1, follow `references/frames-setup.md` from its first round: it replaces steps 3 to 15 here and
+comes back to step 16. On 2, or if they're not sure, carry on below. If they open `/map-takeoffs` in
+a folder that already holds `setup.yaml`, it's a frames setup they started: go straight to
+`references/frames-setup.md` and pick up where they left off.
 
 ## 3. Part 1 of 7: the start and the finish
 

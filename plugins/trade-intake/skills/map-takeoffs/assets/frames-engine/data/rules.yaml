@@ -1,0 +1,140 @@
+# Harbourline Frames: the made-up demo company's rules.
+# Every number here is a DEMO value. Swap it for your own range, prices and
+# stock before you quote a real job. The code reads this file; it never
+# invents a number of its own.
+
+company: Harbourline Frames (demo)
+
+range:
+  step_mm: 10                     # made to measure in 10 mm steps
+  # type: min/max frame width and height (mm), and the share of the frame
+  # that opens (for ventilation). Glass share is the daylight share of the frame.
+  types:
+    # lights: how many lights across the top; opening: how many of them open;
+    # transom: a fixed light below the top lights (top_share = the top's share of the height).
+    fixed:        {min_w: 300,  max_w: 3000, min_h: 300,  max_h: 2700, opens: 0.0,  glass: 0.85, lights: 1, opening: 0}
+    awning:       {min_w: 400,  max_w: 1800, min_h: 400,  max_h: 1500, opens: 0.9,  glass: 0.78, lights: 1, opening: 1}
+    awning_bank:  {min_w: 1500, max_w: 3600, min_h: 400,  max_h: 1500, opens: 0.6,  glass: 0.78, lights: 3, opening: 2}
+    casement:     {min_w: 400,  max_w: 900,  min_h: 400,  max_h: 2100, opens: 0.9,  glass: 0.78, lights: 1, opening: 1}
+    casement_pair: {min_w: 800, max_w: 1800, min_h: 400,  max_h: 2100, opens: 0.9,  glass: 0.76, lights: 2, opening: 2}
+    casement_pair_over_fixed: {min_w: 1000, max_w: 1800, min_h: 1000, max_h: 2400, opens: 0.6, glass: 0.76, lights: 2, opening: 2, transom: true, top_share: 0.7}
+    casement_over_fixed: {min_w: 400, max_w: 900, min_h: 1000, max_h: 2400, opens: 0.6, glass: 0.76, lights: 1, opening: 1, transom: true, top_share: 0.7}
+    sliding:      {min_w: 900,  max_w: 3600, min_h: 400,  max_h: 2400, opens: 0.45, glass: 0.75, lights: 2, opening: 1}
+    sliding_over_fixed: {min_w: 800, max_w: 2400, min_h: 1000, max_h: 2400, opens: 0.3, glass: 0.75, lights: 2, opening: 1, transom: true, top_share: 0.7}
+    double_hung:  {min_w: 400,  max_w: 1500, min_h: 900,  max_h: 2400, opens: 0.45, glass: 0.75, lights: 2, opening: 2}
+    louvre:       {min_w: 300,  max_w: 1200, min_h: 400,  max_h: 2400, opens: 0.85, glass: 0.70, lights: 1, opening: 1}
+    hinged_door:  {min_w: 720,  max_w: 1500, min_h: 2040, max_h: 2700, opens: 1.0,  glass: 0.70, lights: 1, opening: 1}
+    sliding_door: {min_w: 1500, max_w: 4800, min_h: 2040, max_h: 2700, opens: 0.45, glass: 0.80, lights: 2, opening: 1}
+    stacker_door: {min_w: 2700, max_w: 7200, min_h: 2040, max_h: 2700, opens: 0.65, glass: 0.80, lights: 3, opening: 2}
+    bifold_door:  {min_w: 1800, max_w: 6000, min_h: 2040, max_h: 2700, opens: 0.95, glass: 0.75, lights: 4, opening: 4}
+  # How a schedule's own codes map to the range. Checked in order; the first match wins.
+  # Codes are what the drawing's legend says (FG fixed glass, CW casement, AW awning,
+  # SW sliding window, SD sliding door). A row that matches nothing is asked.
+  code_patterns:
+    - {match: "door leaf|hinged|swing|entry", type: hinged_door}
+    - {match: "stack", type: stacker_door}
+    - {match: "bi-?fold", type: bifold_door}
+    - {match: "\\bSD\\b|sliding door", type: sliding_door}
+    - {match: "CW CW over FG|casement pair over fixed", type: casement_pair_over_fixed}
+    - {match: "CW over FG|casement over fixed", type: casement_over_fixed}
+    - {match: "SW over FG|sliding over fixed", type: sliding_over_fixed}
+    - {match: "AW AW FG|awning bank", type: awning_bank}
+    - {match: "CW CW|casement pair", type: casement_pair}
+    - {match: "\\bCW\\b|casement", type: casement}
+    - {match: "\\bAW\\b|awning", type: awning}
+    - {match: "\\bSW\\b|sliding window|slider", type: sliding}
+    - {match: "double hung|\\bDH\\b", type: double_hung}
+    - {match: "louvre|louver", type: louvre}
+    - {match: "\\bFG\\b|fixed", type: fixed}
+  # A sliding door wider than this becomes a 3-panel stacker.
+  sliding_door_max_panel_w: 1500
+
+# Which frame series a wind class needs (AS 4055 class, tested to AS 2047).
+# The builder or designer gives the class; we never work it out.
+wind_series:
+  N1: {series: HF-50 Residential, max_area_m2: 6.0}
+  N2: {series: HF-50 Residential, max_area_m2: 5.0}
+  N3: {series: HF-75 Heavy,       max_area_m2: 5.0}
+  N4: {series: HF-75 Heavy,       max_area_m2: 4.0}
+  C1: {series: HF-75 Heavy,       max_area_m2: 4.5}
+  C2: {series: HF-100 Cyclonic,   max_area_m2: 4.0}
+  N5: {series: HF-100 Cyclonic,   max_area_m2: 3.5}
+  N6: {series: HF-100 Cyclonic,   max_area_m2: 3.0}
+  C3: {series: HF-100 Cyclonic,   max_area_m2: 3.0}
+  C4: {series: HF-100 Cyclonic,   max_area_m2: 2.5}
+
+# NCC Housing Provisions checks (check against the current edition before
+# relying on them; these are the figures the demo uses).
+ncc:
+  light_share: 0.10        # glazing to light at least 10% of the room's floor area
+  vent_share: 0.05         # openable area at least 5% of the floor area
+  fall_height_mm: 2000     # floor this far or more above the ground outside: bedroom openings need protection
+  fall_sill_mm: 1700       # ...unless the openable part is at least this high above the floor
+  restrictor_mm: 125       # ...or the opening is limited so a 125 mm sphere cannot pass
+  habitable: [bedroom, living, dining, kitchen, family, study, lounge, rumpus]
+
+# AS 1288 glass triggers used by the checks (simplified for the demo).
+glass:
+  door_or_side_panel: Grade A safety glass
+  low_sill_mm: 500         # glass lower than this above the floor: Grade A
+  wet_areas: [bath, bathroom, ensuite, wc, toilet, shower, laundry]
+  wet_area_glass: Grade A safety glass, obscure
+
+# Design rules: how a frame is chosen when no design was supplied.
+design:
+  head_line_mm: null        # read off the drawings (the fixed line); never assumed
+  door_height_mm: 2290      # used only if the drawings show none; listed as assumed
+  standard_head_lines_mm: [2100, 2250, 2400]   # a measured head line snaps to the nearest, then the builder confirms (RFI)
+  sill_by_use:              # sill height above the floor, by what the window sits over
+    bench: 1050
+    bedroom_upper: 600
+    bedroom_ground: 900
+    living: 900
+    wet: 1200
+    stair: 900
+    default: 900
+  # The first type in each list whose range takes the width is used.
+  type_by_use:
+    bench: [awning, awning_bank]
+    deck: [sliding_door, stacker_door]
+    entry: [hinged_door]
+    bedroom_upper: [casement_over_fixed, casement_pair_over_fixed]
+    bedroom_ground: [casement, casement_pair]
+    living: [sliding]
+    wet: [awning, awning_bank]
+    stair: [fixed]
+    default: [awning, awning_bank, sliding]
+  # Series to step up to when a frame is over its series' area limit.
+  series_order: [HF-50 Residential, HF-75 Heavy, HF-100 Cyclonic]
+  series_max_area_m2: {HF-50 Residential: 5.0, HF-75 Heavy: 7.5, HF-100 Cyclonic: 9.0}
+
+# Cut list: what each frame is made of, and the stock it is cut from.
+cut:
+  stock_length_mm: 6500
+  saw_kerf_mm: 5
+  # member: profile code, length rule (W or H minus deduction), count rule
+  frame_members:
+    - {name: head,  profile: HF-FR-01, along: W, less: 0,  count: 1}
+    - {name: sill,  profile: HF-FR-02, along: W, less: 0,  count: 1}
+    - {name: jamb,  profile: HF-FR-03, along: H, less: 0,  count: 2}
+  mullion:          {profile: HF-FR-04, along: H, less: 60}   # one between each pair of sashes
+  sash_members:
+    - {name: sash top/bottom, profile: HF-SA-11, along: sash_w, less: 0, count: 2}
+    - {name: sash side,       profile: HF-SA-12, along: sash_h, less: 0, count: 2}
+  sash_deduct_w: 70         # frame width minus this, divided by sashes, is the sash width
+  sash_deduct_h: 70
+  glass_bite_mm: 12         # glass is the sash daylight plus this each side
+  sash_face_mm: 45
+
+colours: [Black, Monument, Woodland Grey, Surfmist, White, Silver]
+
+# The quote (step 5). A demo business: swap in your own details, and data/quote-template.html for your look.
+quote_company:
+  name: Harbourline Frames
+  tagline: Aluminium windows and doors, made in Sydney
+  abn: "ABN 00 000 000 000 (demo)"
+  phone: "02 9000 0000"
+  email: quotes@harbourline.example
+  address: "Unit 4, 12 Example Road, Sydney NSW"
+  valid_days: 30
+  deposit_pct: 30

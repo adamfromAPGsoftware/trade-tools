@@ -1,0 +1,264 @@
+{
+ "levels": [
+  {
+   "name": "Ground",
+   "floor_above_ground_mm": 150
+  },
+  {
+   "name": "Upper",
+   "floor_above_ground_mm": 3000,
+   "quote": "upper floor about 3 m above ground on Section AA (read off, not printed)"
+  }
+ ],
+ "rooms": [
+  {
+   "name": "Bedroom 1",
+   "level": "Upper",
+   "use": "bedroom",
+   "page": 3,
+   "box": [
+    785,
+    600,
+    980,
+    915
+   ]
+  },
+  {
+   "name": "Ensuite",
+   "level": "Upper",
+   "use": "ensuite",
+   "page": 3,
+   "box": [
+    990,
+    600,
+    1132,
+    710
+   ]
+  },
+  {
+   "name": "Bathroom",
+   "level": "Upper",
+   "use": "bathroom",
+   "page": 3,
+   "box": [
+    1140,
+    600,
+    1325,
+    700
+   ]
+  },
+  {
+   "name": "Bedroom 2",
+   "level": "Upper",
+   "use": "bedroom",
+   "page": 3,
+   "box": [
+    1331,
+    600,
+    1511,
+    855
+   ]
+  },
+  {
+   "name": "Bedroom 3",
+   "level": "Upper",
+   "use": "bedroom",
+   "page": 3,
+   "box": [
+    1516,
+    600,
+    1692,
+    855
+   ]
+  },
+  {
+   "name": "Bedroom 4",
+   "level": "Upper",
+   "use": "bedroom",
+   "page": 3,
+   "box": [
+    1700,
+    600,
+    1890,
+    930
+   ]
+  },
+  {
+   "name": "Living 2",
+   "level": "Ground",
+   "use": "living",
+   "page": 2,
+   "box": [
+    775,
+    400,
+    1120,
+    605
+   ]
+  },
+  {
+   "name": "Living, dining, kitchen",
+   "level": "Ground",
+   "use": "living",
+   "page": 2,
+   "box": [
+    1326,
+    650,
+    1881,
+    935
+   ]
+  }
+ ],
+ "openings": [
+  {
+   "id": "W11",
+   "elevation": "North",
+   "level": "Upper",
+   "room": "Bedroom 4",
+   "use": "bedroom_upper",
+   "box": [
+    831,
+    575,
+    916,
+    670
+   ],
+   "page": 6,
+   "door": false
+  },
+  {
+   "id": "W10",
+   "elevation": "North",
+   "level": "Upper",
+   "room": "Bedroom 3",
+   "use": "bedroom_upper",
+   "box": [
+    1015,
+    575,
+    1100,
+    670
+   ],
+   "page": 6,
+   "door": false
+  },
+  {
+   "id": "W9",
+   "elevation": "North",
+   "level": "Upper",
+   "room": "Bedroom 2",
+   "use": "bedroom_upper",
+   "box": [
+    1198,
+    575,
+    1283,
+    670
+   ],
+   "page": 6,
+   "door": false
+  },
+  {
+   "id": "W8",
+   "elevation": "North",
+   "level": "Upper",
+   "room": "Bathroom",
+   "use": "wet",
+   "box": [
+    1294,
+    575,
+    1379,
+    670
+   ],
+   "page": 6,
+   "door": false
+  },
+  {
+   "id": "W7",
+   "elevation": "North",
+   "level": "Upper",
+   "room": "Ensuite",
+   "use": "wet",
+   "box": [
+    1486,
+    575,
+    1571,
+    670
+   ],
+   "page": 6,
+   "door": false
+  },
+  {
+   "id": "W6",
+   "elevation": "North",
+   "level": "Upper",
+   "room": "Bedroom 1",
+   "use": "bedroom_upper",
+   "box": [
+    1744,
+    575,
+    1829,
+    670
+   ],
+   "page": 6,
+   "door": false
+  },
+  {
+   "id": "SD3",
+   "elevation": "North",
+   "level": "Ground",
+   "room": "Living, dining, kitchen",
+   "use": "deck",
+   "box": [
+    740,
+    755,
+    917,
+    885
+   ],
+   "page": 6,
+   "door": true
+  },
+  {
+   "id": "SD2",
+   "elevation": "North",
+   "level": "Ground",
+   "room": "Living, dining, kitchen",
+   "use": "deck",
+   "box": [
+    926,
+    755,
+    1098,
+    885
+   ],
+   "page": 6,
+   "door": true
+  },
+  {
+   "id": "W3",
+   "elevation": "North",
+   "level": "Ground",
+   "room": "Living, dining, kitchen",
+   "use": "living",
+   "box": [
+    1192,
+    750,
+    1280,
+    810
+   ],
+   "page": 6,
+   "door": false
+  },
+  {
+   "id": "W2",
+   "elevation": "North",
+   "level": "Ground",
+   "room": "Living 2",
+   "use": "living",
+   "box": [
+    1655,
+    750,
+    1745,
+    812
+   ],
+   "page": 6,
+   "door": false
+  }
+ ],
+ "unsure": []
+}

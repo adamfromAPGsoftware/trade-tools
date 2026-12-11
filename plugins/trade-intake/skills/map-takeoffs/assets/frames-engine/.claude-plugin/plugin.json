@@ -1,0 +1,6 @@
+{
+  "name": "harbourline-frames",
+  "version": "0.1.0",
+  "description": "Window and door frames from building drawings: takeoff, design and revisions, ending in a DXF, shop drawings and a cut list with the total cost. Demo company: Harbourline Frames.",
+  "author": {"name": "Adam Goodyer"}
+}

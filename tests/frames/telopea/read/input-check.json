@@ -1,0 +1,222 @@
+{
+ "items": {
+  "plans": {
+   "found": true,
+   "evidence": [
+    {
+     "page": 2,
+     "box": [
+      2035,
+      1452,
+      2420,
+      1512
+     ],
+     "quote": "Ground Floor Plan, scale 1:100 at A3"
+    },
+    {
+     "page": 3,
+     "box": [
+      2035,
+      1452,
+      2420,
+      1512
+     ],
+     "quote": "Upper Floor Plan, scale 1:100 at A3"
+    }
+   ]
+  },
+  "elevations": {
+   "found": true,
+   "evidence": [
+    {
+     "page": 5,
+     "box": [
+      2035,
+      1452,
+      2420,
+      1512
+     ],
+     "quote": "Elevation - East, 1:100"
+    },
+    {
+     "page": 6,
+     "box": [
+      2035,
+      1452,
+      2420,
+      1512
+     ],
+     "quote": "Elevation - North, 1:100"
+    },
+    {
+     "page": 7,
+     "box": [
+      2035,
+      1452,
+      2420,
+      1512
+     ],
+     "quote": "Elevation - South, 1:100"
+    },
+    {
+     "page": 8,
+     "box": [
+      2035,
+      1452,
+      2420,
+      1512
+     ],
+     "quote": "Elevation - West, 1:100"
+    }
+   ]
+  },
+  "section": {
+   "found": true,
+   "evidence": [
+    {
+     "page": 9,
+     "box": [
+      1340,
+      600,
+      1425,
+      785
+     ],
+     "quote": "Section AA: FCL 2700 ground, FCL 2400 upper"
+    }
+   ]
+  },
+  "site": {
+   "found": true,
+   "evidence": [
+    {
+     "page": 1,
+     "box": [
+      2330,
+      1550,
+      2420,
+      1680
+     ],
+     "quote": "Site Plan 1:200, north point in the title block"
+    }
+   ]
+  },
+  "rooms": {
+   "found": true,
+   "evidence": [
+    {
+     "page": 3,
+     "box": [
+      785,
+      600,
+      980,
+      915
+     ],
+     "quote": "BEDROOM 1 and the other upstairs rooms named"
+    }
+   ]
+  },
+  "heights": {
+   "found": false,
+   "looked": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "quote": "Not printed. The elevations and section give floor levels (175, 2700, 300, 2400) and ceiling heights (FCL 2700, 2400) only, and there is no window and door schedule."
+  }
+ },
+ "measure": {
+  "page": 6,
+  "floors": {
+   "Ground": 880,
+   "Upper": 705
+  },
+  "floors_quote": "GFL - ENTRY and LEVEL 1 marks on the North elevation",
+  "openings": [
+   {
+    "id": "W11",
+    "level": "Upper",
+    "x0": 831,
+    "x1": 916,
+    "top": 573,
+    "bottom": 670
+   },
+   {
+    "id": "W10",
+    "level": "Upper",
+    "x0": 1015,
+    "x1": 1100,
+    "top": 573,
+    "bottom": 670
+   },
+   {
+    "id": "W9",
+    "level": "Upper",
+    "x0": 1198,
+    "x1": 1283,
+    "top": 573,
+    "bottom": 670
+   },
+   {
+    "id": "W8",
+    "level": "Upper",
+    "x0": 1294,
+    "x1": 1379,
+    "top": 573,
+    "bottom": 670
+   },
+   {
+    "id": "W7",
+    "level": "Upper",
+    "x0": 1486,
+    "x1": 1571,
+    "top": 573,
+    "bottom": 670
+   },
+   {
+    "id": "W6",
+    "level": "Upper",
+    "x0": 1744,
+    "x1": 1829,
+    "top": 573,
+    "bottom": 670
+   },
+   {
+    "id": "SD3",
+    "level": "Ground",
+    "x0": 740,
+    "x1": 917,
+    "top": 741,
+    "bottom": 885,
+    "door": true
+   },
+   {
+    "id": "SD2",
+    "level": "Ground",
+    "x0": 926,
+    "x1": 1098,
+    "top": 741,
+    "bottom": 885,
+    "door": true
+   },
+   {
+    "id": "W3",
+    "level": "Ground",
+    "x0": 1192,
+    "x1": 1280,
+    "top": 752,
+    "bottom": 810
+   },
+   {
+    "id": "W2",
+    "level": "Ground",
+    "x0": 1655,
+    "x1": 1745,
+    "top": 750,
+    "bottom": 809
+   }
+  ]
+ }
+}

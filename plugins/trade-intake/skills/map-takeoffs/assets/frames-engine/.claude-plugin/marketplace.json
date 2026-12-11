@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "harbourline-demo",
+  "description": "Takeoff and design demonstrations.",
+  "owner": {
+    "name": "Adam Goodyer"
+  },
+  "plugins": [
+    {
+      "name": "harbourline-frames",
+      "source": "./",
+      "description": "Window and door frames from building drawings: takeoff, design and revisions, ending in a DXF, shop drawings and a cut list with the total cost.",
+      "version": "0.1.0",
+      "category": "productivity"
+    }
+  ]
+}
