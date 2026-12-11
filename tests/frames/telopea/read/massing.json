@@ -1,0 +1,142 @@
+{
+ "note": "The building's shape, read off the plans, elevations and section so step 6 can build it in 3D. Boxes are in page pixels of the plan page; heights in mm above the lowest ground (garage floor).",
+ "plan_page": 2,
+ "plan_levels": {
+  "2": "Ground",
+  "3": "Upper"
+ },
+ "levels": {
+  "Ground": 175,
+  "Upper": 3175
+ },
+ "volumes": [
+  {
+   "name": "Upper storey",
+   "box": [
+    771,
+    608,
+    1892,
+    955
+   ],
+   "z0_mm": 3760,
+   "z1_mm": 5575,
+   "wall": "weatherboard",
+   "roof": {
+    "type": "gable",
+    "pitch_deg": 32,
+    "ridge": "long",
+    "eave_overhang_mm": 800,
+    "gable_overhang_mm": 600
+   },
+   "quote": "upper storey drawn dashed on the ground plan; 2400 wall on L1 (west elevation); gable to the street, about 32 degrees; weatherboard from about 3760 up, face brick below (north elevation)"
+  },
+  {
+   "name": "Living, dining and kitchen",
+   "box": [
+    1140,
+    645,
+    1892,
+    955
+   ],
+   "z0_mm": 0,
+   "z1_mm": 3760,
+   "wall": "brick",
+   "quote": "ground plan rooms 6, 7, 8; north wall set back from the upper storey (deck and pergola side)"
+  },
+  {
+   "name": "Entry, laundry and garage under the upper storey",
+   "box": [
+    771,
+    608,
+    1140,
+    955
+   ],
+   "z0_mm": 0,
+   "z1_mm": 3760,
+   "wall": "brick",
+   "quote": "ground plan rooms 2, 4, 9"
+  },
+  {
+   "name": "Garage (single storey part)",
+   "box": [
+    771,
+    955,
+    1147,
+    1115
+   ],
+   "z0_mm": 0,
+   "z1_mm": 3700,
+   "wall": "brick",
+   "roof": {
+    "type": "flat_parapet"
+   },
+   "quote": "garage 9 runs past the upper storey; parapet height off the south elevation"
+  },
+  {
+   "name": "Living 2 (single storey)",
+   "box": [
+    771,
+    388,
+    1127,
+    608
+   ],
+   "z0_mm": 0,
+   "z1_mm": 3740,
+   "wall": "brick",
+   "roof": {
+    "type": "flat_parapet"
+   },
+   "quote": "room 3 pushes out to the north; single storey with a parapet (north and west elevations)"
+  },
+  {
+   "name": "Entry portico",
+   "box": [
+    771,
+    630,
+    820,
+    705
+   ],
+   "z0_mm": 0,
+   "z1_mm": 2700,
+   "void": true,
+   "quote": "portico 1: the front door D1 sits back from the west wall"
+  }
+ ],
+ "elevations": {
+  "North": {
+   "page": 6,
+   "left_px": 717,
+   "ground_px": 891,
+   "quote": "left end is the east end of the upper storey"
+  },
+  "West": {
+   "page": 8,
+   "left_px": 887,
+   "ground_px": 876,
+   "quote": "left end is the north face of Living 2"
+  },
+  "South": {
+   "page": 7,
+   "left_px": 660,
+   "ground_px": 932,
+   "quote": "left end is the west end"
+  }
+ },
+ "unsure": [
+  "The street elevation shows the single garage version; the ground plan draws the longer garage. Built as the plan shows it."
+ ],
+ "other_openings": [
+  {
+   "name": "Garage door",
+   "elevation": "West",
+   "box": [
+    1225,
+    718,
+    1436,
+    876
+   ],
+   "driveway_mm": 9000,
+   "quote": "GD on the west (street) elevation; not one of our frames, drawn so the model reads right"
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "sheets": [
+  {
+   "page": 1,
+   "kind": "site",
+   "title": "Site Plan"
+  },
+  {
+   "page": 2,
+   "kind": "plan",
+   "title": "Ground Floor Plan",
+   "scale": "1:100 at A3"
+  },
+  {
+   "page": 3,
+   "kind": "plan",
+   "title": "Upper Floor Plan",
+   "scale": "1:100 at A3"
+  },
+  {
+   "page": 4,
+   "kind": "roof",
+   "title": "Roof Plan"
+  },
+  {
+   "page": 5,
+   "kind": "elevation",
+   "title": "Elevation - East",
+   "scale": "1:100 at A3"
+  },
+  {
+   "page": 6,
+   "kind": "elevation",
+   "title": "Elevation - North",
+   "scale": "1:100 at A3"
+  },
+  {
+   "page": 7,
+   "kind": "elevation",
+   "title": "Elevation - South",
+   "scale": "1:100 at A3"
+  },
+  {
+   "page": 8,
+   "kind": "elevation",
+   "title": "Elevation - West",
+   "scale": "1:100 at A3"
+  },
+  {
+   "page": 9,
+   "kind": "section",
+   "title": "Section",
+   "scale": "1:100 at A3"
+  },
+  {
+   "page": 10,
+   "kind": "setout",
+   "title": "Ground Floor Setout Plan"
+  },
+  {
+   "page": 11,
+   "kind": "setout",
+   "title": "Upper Floor Setout Plan"
+  },
+  {
+   "page": 12,
+   "kind": "schedule",
+   "title": "Window and Door Schedule",
+   "scale": "1:50 at A3"
+  }
+ ]
+}

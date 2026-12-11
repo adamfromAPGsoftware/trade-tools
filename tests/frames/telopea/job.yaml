@@ -1,0 +1,19 @@
+# Job sheet: what we need before we design (Harbourline Frames demo)
+# Fill in what you know. Anything left blank is assumed, drawn, and asked at the end.
+job: telopea
+project: Telopea House, 14 Banksia St (example address)
+builder: Sam Nguyen (sam.nguyen@example.com)
+drawings: Technical drawings Telopea Sydney.pdf
+# 1. Site ratings, from the builder or designer (we never work these out)
+wind_class: N2
+bal: BAL-LOW         # BAL-LOW, BAL-12.5, BAL-19, BAL-29, BAL-40, BAL-FZ (AS 3959)
+energy:              # U-value and SHGC from the NCC energy report, e.g. {u: 4.8, shgc: 0.5}
+# 2. What the customer prefers
+material: Aluminium  # Aluminium | Thermally broken aluminium | Timber | uPVC
+colour: Black        # Black | Monument | Woodland Grey | Surfmist | White | Silver
+glass: Clear         # Clear | Low-E | Double glazed | Laminated | Toughened
+flyscreens: true
+security_screens: false
+tier: standard       # standard | premium
+# 3. Anything the customer asked for, in their words
+notes: ""

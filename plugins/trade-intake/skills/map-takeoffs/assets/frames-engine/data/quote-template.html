@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8">
+<title>{{company}} - Quote {{quote_no}}</title>
+<!-- The customer quote. frames.py fills the {{fields}} and prints it to PDF with headless Chrome.
+     A business makes it theirs by changing quote_company in data/rules.yaml and the colours below. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap">
+<style>
+:root { --ink: #10212f; --accent: #0f7f8a; --accent-ink: #ffffff; --wash: #eef5f6; --line: #e2e9ea; --muted: #66757c; }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #d6dbdc; }
+@media print { html, body { background: #fff; } .page { margin: 0 !important; box-shadow: none !important; } }
+body { font-family: "Poppins", "Helvetica Neue", Arial, sans-serif; color: var(--ink); font-size: 9.4pt; line-height: 1.5;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+h1, h2, h3, h4, .kicker, .cv-k, .mark b { font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif; }
+.page { width: 210mm; height: 297mm; margin: 8mm auto; background: #fff; position: relative; overflow: hidden;
+        padding: 16mm 16mm 22mm; break-after: page; box-shadow: 0 6px 30px rgba(0,0,0,.18); }
+.page:last-child { break-after: auto; }
+
+/* the brand mark: a window in a circle, and the name */
+.mark { display: flex; align-items: center; gap: 3mm; }
+.mark svg { width: 11mm; height: 11mm; flex: none; }
+.mark b { display: block; font-size: 13pt; font-weight: 800; letter-spacing: -.01em; line-height: 1; }
+.mark span { display: block; font-size: 6.8pt; letter-spacing: .2em; text-transform: uppercase; opacity: .7; margin-top: 1mm; }
+
+/* cover: the house in 3D, full bleed */
+.cover { padding: 0; color: #fff; background: var(--ink); }
+.cv-photo { position: absolute; inset: 0 0 92mm 0; background-size: cover; background-position: center 40%; }
+.cv-shade { position: absolute; inset: 0 0 92mm 0;
+            background: linear-gradient(180deg, rgba(8,20,30,.62) 0%, rgba(8,20,30,.05) 28%, rgba(8,20,30,.10) 58%, var(--ink) 100%); }
+.cv-top { position: absolute; top: 12mm; left: 14mm; right: 14mm; display: flex; justify-content: space-between; align-items: center; }
+.cv-logo { background: #fff; color: var(--ink); border-radius: 3mm; padding: 3mm 5mm; box-shadow: 0 4px 18px rgba(0,0,0,.25); }
+.cv-tag { font-size: 8.3pt; letter-spacing: .14em; text-transform: uppercase; max-width: 72mm; text-align: right;
+          text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+.cv-title { position: absolute; left: 16mm; right: 16mm; top: 128mm; }
+.cv-k { display: inline-block; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 8.3pt; letter-spacing: .18em;
+        text-transform: uppercase; padding: 1.6mm 3.6mm; border-radius: 1mm; }
+.cv-title h1 { font-size: 33pt; line-height: 1.05; font-weight: 800; letter-spacing: -.02em; margin: 5mm 0 3mm; text-shadow: 0 2px 14px rgba(0,0,0,.45); }
+.cv-title p { font-size: 11.5pt; opacity: .92; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+.cv-panel { position: absolute; left: 0; right: 0; bottom: 0; height: 92mm; padding: 9mm 16mm 12mm; }
+.cv-grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1.3fr; gap: 6mm; border-top: 1px solid rgba(255,255,255,.18); padding-top: 7mm; }
+.cv-grid span { display: block; font-size: 7.3pt; letter-spacing: .14em; text-transform: uppercase; opacity: .6; margin-bottom: 1.5mm; }
+.cv-grid b { display: block; font-size: 10.2pt; font-weight: 600; line-height: 1.3; }
+.cv-grid em { display: block; font-style: normal; font-size: 8.3pt; opacity: .7; margin-top: 1mm; }
+.cv-total { background: var(--accent); color: var(--accent-ink); border-radius: 3mm; padding: 4mm 5mm; margin-top: -4mm; }
+.cv-total span { opacity: .85 !important; }
+.cv-total b { font-family: "Montserrat", sans-serif; font-size: 21pt !important; font-weight: 800 !important; letter-spacing: -.01em; }
+.cv-trust { display: flex; gap: 4mm; margin-top: 9mm; }
+.tr { flex: 1; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 2.5mm; padding: 3.2mm 4mm; }
+.tr b { display: block; font-size: 10.5pt; font-weight: 700; }
+.tr span { display: block; font-size: 7.6pt; opacity: .7; }
+.demo { position: absolute; left: 0; right: 0; bottom: 0; background: #f4c430; color: #1a1a1a; font-size: 7.3pt; text-align: center;
+        padding: 1.4mm 4mm; font-weight: 600; }
+
+/* inner pages */
+.ph { display: flex; justify-content: space-between; align-items: center; padding-bottom: 4mm; border-bottom: 1px solid var(--line); margin-bottom: 6mm; }
+.ph .mark svg { width: 9mm; height: 9mm; }
+.ph .mark b { font-size: 11pt; }
+.ph-r { text-align: right; font-size: 8pt; color: var(--muted); line-height: 1.4; }
+.ph-r span { display: block; }
+.kicker { color: var(--accent); font-weight: 700; font-size: 8.3pt; letter-spacing: .18em; text-transform: uppercase; }
+h2 { font-size: 19pt; font-weight: 800; letter-spacing: -.015em; line-height: 1.15; margin: 1.2mm 0 4mm; }
+h3 { font-size: 10.8pt; font-weight: 700; margin-bottom: 2.5mm; }
+.lead { font-size: 9.8pt; color: #33444c; max-width: 172mm; margin-bottom: 5mm; }
+.pf { position: absolute; left: 16mm; right: 16mm; bottom: 9mm; display: flex; gap: 4mm; flex-wrap: wrap; font-size: 7.1pt; color: #8a969b;
+      border-top: 1px solid var(--line); padding-top: 3mm; }
+.pf span:first-child { color: var(--ink); font-weight: 600; }
+.pf .pn { margin-left: auto; color: var(--accent); font-weight: 700; }
+
+.render { position: relative; border-radius: 4mm; overflow: hidden; margin-bottom: 5mm; box-shadow: 0 10px 30px rgba(0,0,0,.16); }
+.render img { width: 100%; height: 88mm; object-fit: cover; display: block; }
+.render figcaption { position: absolute; left: 4mm; bottom: 4mm; right: 72mm; background: rgba(255,255,255,.93); border-radius: 2mm;
+                     padding: 2.2mm 3.5mm; font-size: 7.6pt; color: #33444c; }
+.render figcaption b { color: var(--accent); text-transform: uppercase; letter-spacing: .12em; font-size: 7pt; margin-right: 2mm; }
+.inset { position: absolute; right: 4mm; bottom: 4mm; width: 62mm; background: #fff; border-radius: 2.5mm; padding: 1.2mm; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
+.inset img { width: 100%; height: 34mm; object-fit: cover; border-radius: 1.6mm; display: block; }
+.inset span { display: block; font-size: 6.6pt; padding: 1mm 1mm .2mm; color: #4a5a60; }
+.specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin-bottom: 5mm; }
+.spec { background: var(--wash); border-radius: 2.5mm; padding: 2.6mm 4mm; border-left: 1.2mm solid var(--accent); }
+.spec b { display: block; font-family: "Montserrat", sans-serif; font-size: 12pt; font-weight: 700; line-height: 1.2; }
+.spec span { font-size: 7.5pt; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+.ticks { list-style: none; }
+.ticks li { display: flex; gap: 2.5mm; margin-bottom: 1.1mm; font-size: 8.5pt; line-height: 1.35; }
+.ticks i { font-style: normal; font-weight: 700; flex: 0 0 4.5mm; height: 4.5mm; border-radius: 50%; display: grid; place-items: center; font-size: 7pt; margin-top: .5mm; }
+.ticks.in i { background: var(--accent); color: var(--accent-ink); }
+.ticks.out i { background: #e8edee; color: #7c898e; }
+
+.range { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-bottom: 4mm; }
+.range figure { background: var(--wash); border-radius: 2.5mm; padding: 2mm; text-align: center; }
+.range img { width: 100%; height: 22mm; object-fit: contain; display: block; mix-blend-mode: multiply; }
+.range figcaption { font-size: 7.4pt; font-weight: 600; margin-top: 1mm; line-height: 1.25; }
+.range figcaption span { display: block; font-weight: 400; color: var(--muted); }
+
+.sch { width: 100%; border-collapse: collapse; font-size: 8.3pt; margin-bottom: 5mm; }
+.sch th { text-align: left; font-size: 7.1pt; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); border-bottom: 1.5px solid var(--ink); padding: 1.5mm 2mm; }
+.sch td { padding: .7mm 2mm; border-bottom: 1px solid #edf2f2; vertical-align: middle; }
+.sch tr { break-inside: avoid; }
+.sch tr:nth-child(even) td { background: var(--wash); }
+.sch td.pic { width: 13mm; padding: .8mm 1mm; }
+.sch td.pic img { width: 11mm; height: 11mm; object-fit: contain; display: block; mix-blend-mode: multiply; }
+.sch td span { color: var(--muted); font-size: 7.6pt; }
+.sch .n { text-align: right; white-space: nowrap; }
+.price { display: grid; grid-template-columns: 1fr 1.1fr; border-radius: 3mm; overflow: hidden; margin-bottom: 4mm; break-inside: avoid; }
+.pr-rows { background: var(--wash); padding: 3mm 6mm; }
+.pr-rows div { display: flex; justify-content: space-between; padding: 1.1mm 0; font-size: 9.3pt; }
+.pr-total { background: var(--ink); color: #fff; padding: 4mm 6mm; display: flex; flex-direction: column; justify-content: center; }
+.pr-total span { font-size: 7.8pt; text-transform: uppercase; letter-spacing: .14em; opacity: .7; }
+.pr-total b { font-family: "Montserrat", sans-serif; font-size: 22pt; font-weight: 800; }
+.stages { display: flex; gap: 3mm; margin-bottom: 4mm; break-inside: avoid; }
+.stg { flex: 1; border: 1px solid var(--line); border-radius: 2.5mm; padding: 2mm 4mm; }
+.stg b { font-family: "Montserrat", sans-serif; color: var(--accent); font-size: 13pt; display: block; }
+.stg span { display: block; font-size: 8.2pt; }
+.stg em { display: block; font-style: normal; font-weight: 600; font-size: 9.6pt; margin-top: .6mm; }
+
+.flow { height: auto; min-height: 297mm; }
+.flow .pf { position: static; margin-top: 8mm; }
+.steps { list-style: none; margin-bottom: 6mm; }
+.steps li { display: flex; gap: 4mm; padding: 2.4mm 0; border-bottom: 1px solid #edf2f2; }
+.steps i { font-style: normal; flex: 0 0 8mm; height: 8mm; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center;
+           font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 10pt; }
+.steps b { display: block; font-size: 10pt; }
+.steps span { color: #4a5a60; font-size: 8.6pt; }
+.accept { border: 1.5px solid var(--ink); border-radius: 3mm; padding: 5mm 6mm; margin-bottom: 5mm; break-inside: avoid; }
+.accept p { font-size: 8.8pt; color: #33444c; margin-bottom: 5mm; }
+.sig { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 6mm; }
+.sig div { border-bottom: 1px solid var(--ink); height: 12mm; }
+.sig span { display: block; font-size: 7.3pt; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin-top: 1.2mm; }
+.terms { font-size: 7.6pt; color: #5b6a70; columns: 2; column-gap: 8mm; line-height: 1.45; }
+.terms p { margin-bottom: 1.6mm; break-inside: avoid; }
+</style></head>
+<body>
+
+<!-- 1. Cover -->
+<section class="page cover">
+  <div class="cv-photo" style="background-image:url('{{hero_bg}}');{{hero_style}}"></div>
+  <div class="cv-shade"></div>
+  <div class="cv-top">
+    <div class="cv-logo">{{logo}}</div>
+    <div class="cv-tag">{{tagline}}</div>
+  </div>
+  <div class="cv-title">
+    <span class="cv-k">Quote · {{quote_no}}</span>
+    <h1>Windows and doors for {{project_short}}</h1>
+    <p>{{frames}} frames in {{colour}}, {{series_text}}, made to {{source}}.</p>
+  </div>
+  <div class="cv-panel">
+    <div class="cv-grid">
+      <div><span>Prepared for</span><b>{{client}}</b><em>{{client_email}}</em></div>
+      <div><span>Site</span><b>{{project}}</b></div>
+      <div><span>Date</span><b>{{date}}</b><em>Valid until {{valid}}</em></div>
+      <div class="cv-total"><span>Your investment</span><b>{{total}}</b><em>inc GST · {{sub}} + GST</em></div>
+    </div>
+    <div class="cv-trust">
+      <div class="tr"><b>Made in Sydney</b><span>Cut, assembled and glazed in our own workshop</span></div>
+      <div class="tr"><b>Tested to AS 2047</b><span>{{wind_text}}</span></div>
+      <div class="tr"><b>Checked to code</b><span>Daylight, fresh air and safety glass, frame by frame</span></div>
+    </div>
+  </div>
+  <div class="demo">Demo quote: Harbourline Frames is a fictional business and the drawings are public sample drawings.</div>
+</section>
+
+<!-- 2. Your project -->
+<section class="page">
+  <div class="ph"><div class="mark">{{logo_mark}}<div><b>{{company}}</b></div></div><div class="ph-r"><span>Quote {{quote_no}}</span><span>{{date}}</span></div></div>
+  <div class="kicker">Your project</div>
+  <h2>Every window and door, designed to your drawings</h2>
+  <p class="lead">Hi {{client_first}}, thanks for sending through the drawings for {{project_short}}. {{lead}}</p>
+  <figure class="render"><img src="{{project_img}}" style="{{project_img_style}}">
+    <figcaption><b>{{project_label}}</b>{{project_caption}}</figcaption>
+    {{inset}}
+  </figure>
+  <div class="specs">
+    <div class="spec"><span>Frames</span><b>{{frames}}</b></div>
+    <div class="spec"><span>Colour</span><b>{{colour}}</b></div>
+    <div class="spec"><span>Series</span><b>{{series}}</b></div>
+    <div class="spec"><span>Glass</span><b>{{glass}}</b></div>
+    <div class="spec"><span>Wind rating</span><b>{{wind}}</b></div>
+    <div class="spec"><span>Lead time</span><b>4 to 5 weeks</b></div>
+  </div>
+  <div class="cols">
+    <div><h3>Included</h3><ul class="ticks in">{{included}}</ul></div>
+    <div><h3>Not included</h3><ul class="ticks out">{{excluded}}</ul></div>
+  </div>
+  <div class="pf"><span>{{company}}</span><span>{{phone}}</span><span>{{email}}</span><span>{{abn}}</span><span class="pn">2</span></div>
+</section>
+
+<!-- 3. The frames and the price -->
+<section class="page {{flow_class}}">
+  <div class="ph"><div class="mark">{{logo_mark}}<div><b>{{company}}</b></div></div><div class="ph-r"><span>Quote {{quote_no}}</span><span>{{date}}</span></div></div>
+  <div class="kicker">Scope and investment</div>
+  <h2>What you're getting</h2>
+  <div class="range">{{range}}</div>
+  <table class="sch">
+    <thead><tr><th></th><th>Frame</th><th>Product and glass</th><th class="n">Size (mm)</th><th class="n">Qty</th><th class="n">Price</th></tr></thead>
+    <tbody>{{lines}}</tbody>
+  </table>
+  <div class="price">
+    <div class="pr-rows"><div><span>{{frames}} frames, supplied</span><b>{{sub}}</b></div><div><span>GST</span><b>{{gst}}</b></div>
+      <div><span>Delivery to site (Sydney metro)</span><b>Included</b></div></div>
+    <div class="pr-total"><span>Total inc GST</span><b>{{total}}</b></div>
+  </div>
+  <div class="stages">
+    <div class="stg"><b>{{deposit_pct}}%</b><span>Deposit, to start manufacture</span><em>{{deposit}}</em></div>
+    <div class="stg"><b>{{balance_pct}}%</b><span>Balance, on delivery to site</span><em>{{balance}}</em></div>
+  </div>
+  <div class="pf"><span>{{company}}</span><span>{{phone}}</span><span>{{email}}</span><span>{{abn}}</span><span class="pn">3</span></div>
+</section>
+
+<!-- 4. Next steps and acceptance -->
+<section class="page">
+  <div class="ph"><div class="mark">{{logo_mark}}<div><b>{{company}}</b></div></div><div class="ph-r"><span>Quote {{quote_no}}</span><span>{{date}}</span></div></div>
+  <div class="kicker">Next steps</div>
+  <h2>Happy with it? Here's what happens next</h2>
+  <ul class="steps">
+    <li><i>1</i><div><b>Sign and pay the deposit</b><span>Sign below and pay the {{deposit_pct}}% deposit. Changes before this point are free: we re-run the design the same day.</span></div></li>
+    <li><i>2</i><div><b>Check measure</b><span>Once the openings are framed, we measure every one on site before anything is cut.</span></div></li>
+    <li><i>3</i><div><b>Shop drawings to approve</b><span>You get a drawing of every frame to sign off. Nothing is made until you do.</span></div></li>
+    <li><i>4</i><div><b>Made and delivered</b><span>Cut, assembled and glazed in Sydney, then delivered to site with a frame list for your installer.</span></div></li>
+  </ul>
+  <div class="accept">
+    <h3>Acceptance</h3>
+    <p>I accept quote {{quote_no}} for {{frames}} frames at {{total}} inc GST, on the terms below.</p>
+    <div class="sig"><div></div><div></div><div></div></div>
+    <div class="sig"><span>Signed</span><span>Name</span><span>Date</span></div>
+  </div>
+  <h3>Terms</h3>
+  <div class="terms">
+    <p>This quote is valid until {{valid}}. Prices are for the frames listed, supplied to site; installation is by others unless agreed in writing.</p>
+    <p>Sizes come from {{source}} and are confirmed by check measure before manufacture. A change in size, type or glass is re-quoted.</p>
+    <p>Wind rating, bushfire level and energy values are as given to us by your builder or designer; we design to them, we do not set them.</p>
+    <p>Frames stay the property of {{company}} until paid in full. Lead time runs from the approved shop drawings and the deposit.</p>
+    <p>Demo terms only: this is a sample quote made by a demonstration tool and is not an offer.</p>
+  </div>
+  <div class="pf"><span>{{company}}</span><span>{{phone}}</span><span>{{email}}</span><span>{{address}}</span><span class="pn">4</span></div>
+</section>
+</body></html>

@@ -1,0 +1,8 @@
+# DEMO prices in AUD, ex GST. Made up for the video. Replace with your own.
+per_frame_base: {fixed: 180, awning: 260, awning_bank: 520, casement: 260, casement_pair: 430, casement_over_fixed: 360, casement_pair_over_fixed: 560, sliding: 300, sliding_over_fixed: 420, double_hung: 340, louvre: 380, hinged_door: 620, sliding_door: 780, stacker_door: 1150, bifold_door: 1600}
+per_m2_glass: {"Clear": 95, "Low-E": 140, "Double glazed": 260, "Laminated": 150, "Toughened": 130, "Grade A safety glass": 150, "Grade A safety glass, obscure": 175}
+per_m_profile: 18.5
+colour_extra: {Black: 0, Monument: 0, "Woodland Grey": 0, Surfmist: 0, White: 0, Silver: 0}
+extras: {flyscreen: 85, restrictor: 35, security_screen: 420}
+labour_per_frame: 95
+margin: 0.30

@@ -1,0 +1,231 @@
+{
+ "tag_style": {
+  "looks_like": "small capital text tag (W1, D1, SD2, HD1) beside the opening, in the wall line",
+  "example_page": 2,
+  "example_box": [
+   1360,
+   646,
+   1394,
+   662
+  ],
+  "window_prefixes": [
+   "W"
+  ],
+  "door_prefixes": [
+   "D",
+   "SD",
+   "HD"
+  ]
+ },
+ "rows": [
+  {
+   "tag": "D1",
+   "type_text": "door leaf by builder + FG side light",
+   "w_mm": 1250,
+   "h_mm": 2290,
+   "qty": null,
+   "quote": "D1 1250 (1000 + 250) x 2290",
+   "notes": "door leaf by builder",
+   "sill_mm": 0
+  },
+  {
+   "tag": "W1",
+   "type_text": "FG",
+   "w_mm": 720,
+   "h_mm": 1050,
+   "qty": null,
+   "quote": "W1 720 x 1050, sill 1200",
+   "sill_mm": 1200
+  },
+  {
+   "tag": "W2",
+   "type_text": "CW CW",
+   "w_mm": 1500,
+   "h_mm": 1050,
+   "qty": null,
+   "quote": "W2 1500 x 1050, sill 1200",
+   "sill_mm": 1200
+  },
+  {
+   "tag": "HD1",
+   "type_text": "FG hinged",
+   "w_mm": 1000,
+   "h_mm": 2290,
+   "qty": null,
+   "quote": "HD1 1000 x 2290",
+   "sill_mm": 0
+  },
+  {
+   "tag": "W3",
+   "type_text": "CW CW",
+   "w_mm": 1500,
+   "h_mm": 1050,
+   "qty": null,
+   "quote": "W3 1500 x 1050, sill 1200",
+   "sill_mm": 1200
+  },
+  {
+   "tag": "SD2",
+   "type_text": "SD",
+   "w_mm": 2890,
+   "h_mm": 2290,
+   "qty": null,
+   "quote": "SD2 2890 (EQ EQ) x 2290",
+   "notes": "3 panel stacker if a panel is too wide",
+   "sill_mm": 0
+  },
+  {
+   "tag": "SD3",
+   "type_text": "SD",
+   "w_mm": 2890,
+   "h_mm": 2290,
+   "qty": null,
+   "quote": "SD2 / SD3 (MIRRORED) 2890 x 2290",
+   "notes": "mirror of SD2",
+   "sill_mm": 0
+  },
+  {
+   "tag": "W4",
+   "type_text": "FG",
+   "w_mm": 880,
+   "h_mm": 2290,
+   "qty": null,
+   "quote": "W4 880 x 2290",
+   "sill_mm": 0
+  },
+  {
+   "tag": "W5",
+   "type_text": "AW AW FG",
+   "w_mm": 2890,
+   "h_mm": 600,
+   "qty": null,
+   "quote": "W5 1445 + 1445 x 600, sill 1650",
+   "sill_mm": 1650
+  },
+  {
+   "tag": "W16",
+   "type_text": "CW",
+   "w_mm": 600,
+   "h_mm": 900,
+   "qty": null,
+   "quote": "W16 600 x 900, sill 1350",
+   "sill_mm": 1350
+  },
+  {
+   "tag": "D2",
+   "type_text": "FG hinged",
+   "w_mm": 900,
+   "h_mm": 2290,
+   "qty": null,
+   "quote": "D2 900 x 2290",
+   "sill_mm": 0
+  },
+  {
+   "tag": "D3",
+   "type_text": "door leaf by builder",
+   "w_mm": 900,
+   "h_mm": 2290,
+   "qty": null,
+   "quote": "D3 900 x 2290",
+   "notes": "door leaf by builder",
+   "sill_mm": 0
+  },
+  {
+   "tag": "W6",
+   "type_text": "CW CW over FG",
+   "w_mm": 1500,
+   "h_mm": 1650,
+   "qty": null,
+   "quote": "W6 W7 W8 W9 W10 W11 W13 W14: 1500 x 1650, sill 600",
+   "sill_mm": 600
+  },
+  {
+   "tag": "W7",
+   "type_text": "CW CW over FG",
+   "w_mm": 1500,
+   "h_mm": 1650,
+   "qty": null,
+   "quote": "W6 W7 W8 W9 W10 W11 W13 W14: 1500 x 1650, sill 600",
+   "sill_mm": 600
+  },
+  {
+   "tag": "W8",
+   "type_text": "CW CW over FG",
+   "w_mm": 1500,
+   "h_mm": 1650,
+   "qty": null,
+   "quote": "W6 W7 W8 W9 W10 W11 W13 W14: 1500 x 1650, sill 600",
+   "sill_mm": 600
+  },
+  {
+   "tag": "W9",
+   "type_text": "CW CW over FG",
+   "w_mm": 1500,
+   "h_mm": 1650,
+   "qty": null,
+   "quote": "W6 W7 W8 W9 W10 W11 W13 W14: 1500 x 1650, sill 600",
+   "sill_mm": 600
+  },
+  {
+   "tag": "W10",
+   "type_text": "CW CW over FG",
+   "w_mm": 1500,
+   "h_mm": 1650,
+   "qty": null,
+   "quote": "W6 W7 W8 W9 W10 W11 W13 W14: 1500 x 1650, sill 600",
+   "sill_mm": 600
+  },
+  {
+   "tag": "W11",
+   "type_text": "CW CW over FG",
+   "w_mm": 1500,
+   "h_mm": 1650,
+   "qty": null,
+   "quote": "W6 W7 W8 W9 W10 W11 W13 W14: 1500 x 1650, sill 600",
+   "sill_mm": 600
+  },
+  {
+   "tag": "W13",
+   "type_text": "CW CW over FG",
+   "w_mm": 1500,
+   "h_mm": 1650,
+   "qty": null,
+   "quote": "W6 W7 W8 W9 W10 W11 W13 W14: 1500 x 1650, sill 600",
+   "sill_mm": 600
+  },
+  {
+   "tag": "W14",
+   "type_text": "CW CW over FG",
+   "w_mm": 1500,
+   "h_mm": 1650,
+   "qty": null,
+   "quote": "W6 W7 W8 W9 W10 W11 W13 W14: 1500 x 1650, sill 600",
+   "sill_mm": 600
+  },
+  {
+   "tag": "W12",
+   "type_text": "SW over FG",
+   "w_mm": 880,
+   "h_mm": 1650,
+   "qty": null,
+   "quote": "W12 880 x 1650, sill 600",
+   "sill_mm": 600
+  },
+  {
+   "tag": "W15",
+   "type_text": "SW over FG",
+   "w_mm": 1340,
+   "h_mm": 1650,
+   "qty": null,
+   "quote": "W15 1340 x 1650, sill 600",
+   "sill_mm": 600
+  }
+ ],
+ "notes": [
+  "Fabricator to confirm which windows/doors require laminated safety glass",
+  "Frame section widths notional only",
+  "Overall window dimensions nominal only - check measure existing opening on site prior to ordering",
+  "Refer to specifications document for frame type and glazing performance values (U-value and SHGC)",
+  "Window fabricator to restrict openings in upper floor windows in accord with NCC requirements"
+ ]
+}
