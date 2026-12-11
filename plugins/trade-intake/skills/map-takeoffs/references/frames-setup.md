@@ -82,8 +82,8 @@ Then ask, one at a time (skip what their website or files already showed):
    This sets which example jobs F8 asks for.
 
 If they haven't posted their **Before card** yet, say it once, in two lines: "Before we start: put
-your numbers into **apgsoftware.com/takeoffs**, download the Before card and post it in the Takeoffs:
-before and after thread. Just the card, nothing from your setup." Then carry on; don't wait for it.
+your numbers into **apgsoftware.com/takeoffs**, download the Before card and comment with it on the
+Before and after thread. Just the card, nothing from your setup." Then carry on; don't wait for it.
 
 Write `business` in `setup.yaml` (name, tagline, abn, phone, email, address, logo, valid_days,
 deposit_pct; included, excluded or terms only if they gave their own lines). Pick a 2 to 4 letter
@@ -219,7 +219,7 @@ Tick `built` in `setup.yaml` › `done`. Then say:
 ```markdown
 **Your frames skill is built.** Type `/<name>-frames:frames` with a job's drawings, the same way as in the video. Change a price or a product any time: edit the workbook and type `/map-takeoffs` in this folder again; I'll rebuild it.
 
-**On Day 14:** open **apgsoftware.com/takeoffs?stage=after**, put in your new numbers and reply to your Before post with the After card. Only the card goes in the community; your setup folder stays with you.
+**On Day 14:** open **apgsoftware.com/takeoffs?stage=after**, put in your new numbers and reply to your Before comment on the Before and after thread with the After card. Only the card goes in the community; your setup folder stays with you.
 ```
 
 ## The file for Adam (then step 16)
