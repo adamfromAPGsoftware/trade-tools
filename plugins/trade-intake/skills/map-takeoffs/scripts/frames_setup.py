@@ -590,7 +590,7 @@ the total cost and your supplier orders.
 You need [uv](https://docs.astral.sh/uv/): in a terminal, `brew install uv`.
 
 ```
-/plugin marketplace add {path}
+/plugin marketplace add <the full path of this folder>
 /plugin install {plugin}@{market}
 ```
 
@@ -673,7 +673,7 @@ def cmd_build(a):
     pp = dest / "pyproject.toml"
     pp.write_text(re.sub(r'^name = ".*"', f'name = "{plugin}"', pp.read_text(), count=1, flags=re.M)
                   .replace("(Harbourline Frames demo)", f"({name})"))
-    (dest / "README.md").write_text(README.format(name=name, path=dest, plugin=plugin, market=market))
+    (dest / "README.md").write_text(README.format(name=name, plugin=plugin, market=market))
     (dest / ".gitignore").write_text(".venv/\n__pycache__/\njobs/\n")
     z = dest.parent / f"{plugin}.zip"
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
